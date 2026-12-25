@@ -305,8 +305,8 @@ erDiagram
 
 | Milestone | Scope | Status |
 |---|---|---|
-| **Day 1** | Architecture docs (HLD/LLD/Workflow), config, SQLite schema, hybrid LLM factory & health probe | Current Push |
-| **Day 2** | Repository layer, SSRF guard, Web/Academic/RAG/SQL adapters + unit tests | Planned |
+| **Day 1** | Architecture docs (HLD/LLD/Workflow), config, SQLite schema, hybrid LLM factory & health probe | Done |
+| **Day 2** | Repository layer, SSRF guard, Web/Academic/RAG/SQL adapters + unit tests | Current Push |
 | **Day 3** | LangGraph state machine, nodes, HITL `interrupt()`, citation auditor + smoke tests | Planned |
 | **Day 4** | Local DeepEval judge/metrics/tracing, FastAPI REST/SSE API, report exporters | Planned |
 | **Day 5** | React + Vite + TypeScript dashboard, latency optimizations, benchmark results | Planned |
