@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 from typing import Any
+from urllib.parse import urlparse
 
 import httpx
 from bs4 import BeautifulSoup
@@ -40,6 +41,19 @@ def _sync_ddgs_search(query: str, max_results: int) -> list[dict[str, Any]]:
         return list(ddgs.text(query, max_results=max_results))
 
 
+def _normalize_search_url(raw_url: str) -> str | None:
+    """Accept only absolute http(s) URLs and drop DuckDuckGo relative redirect stubs."""
+    url = (raw_url or "").strip()
+    if not url:
+        return None
+    parsed = urlparse(url)
+    if parsed.scheme.lower() not in {"http", "https"} or not parsed.netloc:
+        return None
+    if parsed.path.startswith("/go/v1/"):
+        return None
+    return url
+
+
 async def web_search(query: str, max_results: int | None = None) -> list[dict[str, Any]]:
     """Run a free DuckDuckGo web search returning normalized hit dicts."""
     limit = max_results or get_settings().max_results_per_source
@@ -50,7 +64,7 @@ async def web_search(query: str, max_results: int | None = None) -> list[dict[st
 
     results: list[dict[str, Any]] = []
     for h in hits:
-        url = h.get("href") or h.get("url") or ""
+        url = _normalize_search_url(h.get("href") or h.get("url") or "")
         title = (h.get("title") or url or "Untitled").strip()
         body = (h.get("body") or h.get("snippet") or "").strip()
         if not url or not body:
@@ -102,7 +116,9 @@ async def fetch_webpage_text(url: str, max_chars: int = 3500) -> str:
             if "text/html" not in ctype and "text/plain" not in ctype and "application/xhtml" not in ctype:
                 return ""
             raw_bytes = resp.content[:_MAX_BODY_BYTES]
-            html = raw_bytes.decode(resp.encoding or "utf-8", errors="replace")
+            # Default to UTF-8 when server omits charset so dashes/symbols don't mojibake.
+            encoding = resp.charset_encoding or "utf-8"
+            html = raw_bytes.decode(encoding, errors="replace")
             if "text/plain" in ctype:
                 return html.strip()[:max_chars]
             text = _extract_readable_text(html)

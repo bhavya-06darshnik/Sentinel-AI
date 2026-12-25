@@ -22,6 +22,14 @@ def get_model_name(role: ModelRole = "investigator") -> str:
     return settings.investigator_model
 
 
+_THINKING_MODEL_PREFIXES = ("qwen3", "deepseek-r1", "qwq")
+
+
+def _is_thinking_model(model_name: str) -> bool:
+    lowered = (model_name or "").strip().lower()
+    return any(lowered.startswith(prefix) for prefix in _THINKING_MODEL_PREFIXES)
+
+
 def get_chat_model(role: ModelRole = "investigator", temperature: float = 0.0) -> BaseChatModel:
     """Return a chat model configured for local Ollama or an OpenAI-compatible free endpoint."""
     settings = get_settings()
@@ -41,12 +49,18 @@ def get_chat_model(role: ModelRole = "investigator", temperature: float = 0.0) -
             max_retries=2,
         )
 
-    return ChatOllama(
-        model=model_name,
-        base_url=settings.ollama_base_url,
-        temperature=temperature,
-        num_ctx=8192,
-    )
+    kwargs: dict[str, object] = {
+        "model": model_name,
+        "base_url": settings.ollama_base_url,
+        "temperature": temperature,
+        "num_ctx": 8192,
+        "keep_alive": "10m",
+    }
+    # Disable hidden <think> chain-of-thought on reasoning models to avoid multi-minute stalls.
+    if _is_thinking_model(model_name):
+        kwargs["reasoning"] = False
+
+    return ChatOllama(**kwargs)  # type: ignore[arg-type]
 
 
 def get_ollama_embeddings() -> OllamaEmbeddings | None:
