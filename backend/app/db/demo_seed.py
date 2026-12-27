@@ -19,12 +19,10 @@ _SEED_PATH = Path(__file__).with_name("demo_seed.json")
 async def seed_demo_if_empty() -> bool:
     if not _SEED_PATH.exists():
         return False
-    existing = await repo.list_investigations(limit=1)
-    if existing:
-        return False
-
     bundle = json.loads(_SEED_PATH.read_text(encoding="utf-8"))
     inv_id = bundle.get("id", "inv_demo_solar_wind")
+    if await repo.get_investigation_detail(inv_id) is not None:
+        return False
     await repo.create_investigation(
         question=bundle["question"],
         config=bundle.get("config") or {"demo": True, "enabled_sources": ["web", "academic"]},

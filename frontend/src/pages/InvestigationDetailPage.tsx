@@ -19,6 +19,7 @@ import type {
 interface InvestigationDetailPageProps {
   invId: string;
   onBack: () => void;
+  isGuest?: boolean;
 }
 
 type InnerTab = "pipeline" | "report" | "evidence" | "eval";
@@ -26,6 +27,7 @@ type InnerTab = "pipeline" | "report" | "evidence" | "eval";
 export const InvestigationDetailPage: React.FC<InvestigationDetailPageProps> = ({
   invId,
   onBack,
+  isGuest = false,
 }) => {
   const [detail, setDetail] = useState<InvestigationDetail | null>(null);
   const [events, setEvents] = useState<TraceEvent[]>([]);
@@ -137,7 +139,8 @@ export const InvestigationDetailPage: React.FC<InvestigationDetailPageProps> = (
             onClick={onBack}
             className="inline-flex items-center gap-1.5 text-xs text-slate-400 hover:text-white cursor-pointer"
           >
-            <ArrowLeft className="w-3.5 h-3.5" /> Back to Investigations
+            <ArrowLeft className="w-3.5 h-3.5" />{" "}
+            {isGuest ? "Back to Login" : "Back to Investigations"}
           </button>
           <div className="flex items-center gap-2 flex-wrap">
             <span className={`text-xs font-medium px-2.5 py-0.5 rounded-full border ${statusColor}`}>
@@ -235,7 +238,7 @@ export const InvestigationDetailPage: React.FC<InvestigationDetailPageProps> = (
           evalRun={detail.latest_eval}
           spans={spans}
           runningEval={runningEval}
-          canRunEval={Boolean(detail.report_markdown)}
+          canRunEval={Boolean(detail.report_markdown) && !isGuest && !detail.config?.demo}
           onRunEval={handleRunEval}
         />
       )}
