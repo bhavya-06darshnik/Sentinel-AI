@@ -1,0 +1,37 @@
+[
+  {
+    "id": "bench_01",
+    "category": "science_policy",
+    "question": "Compare the lifecycle greenhouse gas emissions, land use, and intermittency challenges of utility-scale solar PV versus offshore wind.",
+    "expected_sources": ["web", "academic"],
+    "must_cover": ["lifecycle emissions gCO2e/kWh", "capacity factor", "storage or grid balancing", "land/marine footprint"]
+  },
+  {
+    "id": "bench_02",
+    "category": "ai_research",
+    "question": "How do Retrieval-Augmented Generation (RAG) and long-context LLMs compare in factual accuracy, latency, and cost for multi-document analysis?",
+    "expected_sources": ["academic", "web"],
+    "must_cover": ["hallucination/grounding", "lost-in-the-middle", "token cost", "hybrid recommendations"]
+  },
+  {
+    "id": "bench_03",
+    "category": "biomedical",
+    "question": "What does recent peer-reviewed evidence indicate about the benefits and limitations of intermittent fasting for metabolic health?",
+    "expected_sources": ["academic", "web"],
+    "must_cover": ["clinical trial findings", "weight vs insulin sensitivity", "contradictory findings", "long-term adherence"]
+  },
+  {
+    "id": "bench_04",
+    "category": "economics_tech",
+    "question": "What are the primary technical and economic bottlenecks delaying commercial grid-scale green hydrogen adoption?",
+    "expected_sources": ["web", "academic"],
+    "must_cover": ["electrolyzer efficiency and capex", "transport and storage", "renewable power cost", "policy subsidies"]
+  },
+  {
+    "id": "bench_05",
+    "category": "security",
+    "question": "What are the most effective defenses against indirect prompt injection in tool-using LLM agents?",
+    "expected_sources": ["academic", "web"],
+    "must_cover": ["instruction/data separation", "least privilege tools", "human-in-the-loop", "residual risk"]
+  }
+]

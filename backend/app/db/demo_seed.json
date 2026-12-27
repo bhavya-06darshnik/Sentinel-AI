@@ -1,0 +1,1428 @@
+{
+  "id": "inv_demo_solar_wind",
+  "question": "Compare the lifecycle greenhouse gas emissions, capacity factors, and key intermittency challenges of utility-scale solar PV versus offshore wind.",
+  "config": {
+    "demo": true,
+    "enabled_sources": [
+      "web",
+      "academic"
+    ],
+    "model": "openai/gpt-oss-120b"
+  },
+  "plan": {
+    "core_question": "Compare the lifecycle greenhouse gas emissions, capacity factors, and key intermittency challenges of utility-scale solar PV versus offshore wind.",
+    "scope_summary": "This investigation will assess and contrast the environmental impact (life‑cycle GHG emissions), operational performance (capacity factors), and grid integration issues (intermittency and its mitigation) of utility‑scale solar photovoltaic (PV) systems and offshore wind farms, drawing on recent academic literature and reputable web sources.",
+    "key_entities": [
+      "Utility‑scale solar PV",
+      "Offshore wind",
+      "Life‑cycle greenhouse gas emissions",
+      "Capacity factor",
+      "Intermittency",
+      "Energy storage",
+      "Forecasting",
+      "Hybrid renewable systems",
+      "IEA",
+      "NREL",
+      "IRENA"
+    ],
+    "sub_questions": [
+      {
+        "code": "SQ-1",
+        "question": "What are the reported life‑cycle greenhouse gas emissions (gCO₂e/kWh) for utility‑scale solar PV and offshore wind in recent LCA studies?",
+        "hypothesis": "Offshore wind exhibits lower life‑cycle GHG emissions per kWh than utility‑scale solar PV.",
+        "target_sources": [
+          "academic",
+          "web"
+        ],
+        "search_queries": [
+          "life cycle greenhouse gas emissions utility scale solar PV",
+          "life cycle emissions offshore wind gCO2e per kWh",
+          "LCA CO2e per kWh solar photovoltaic",
+          "LCA CO2e per kWh offshore wind"
+        ]
+      },
+      {
+        "code": "SQ-2",
+        "question": "What are the typical capacity factors for utility‑scale solar PV and offshore wind across major regions?",
+        "hypothesis": "Offshore wind generally achieves higher capacity factors than utility‑scale solar PV.",
+        "target_sources": [
+          "academic",
+          "web"
+        ],
+        "search_queries": [
+          "average capacity factor offshore wind",
+          "utility scale solar PV capacity factor",
+          "regional capacity factor solar photovoltaic",
+          "offshore wind capacity factor Europe"
+        ]
+      },
+      {
+        "code": "SQ-3",
+        "question": "What are the primary intermittency challenges associated with utility‑scale solar PV and offshore wind, and how do they differ?",
+        "hypothesis": "Solar PV intermittency is dominated by predictable diurnal cycles, whereas offshore wind intermittency is more stochastic due to variable wind speeds and turbulence.",
+        "target_sources": [
+          "academic",
+          "web"
+        ],
+        "search_queries": [
+          "solar PV intermittency challenges grid integration",
+          "offshore wind intermittency variability",
+          "grid integration issues solar photovoltaic",
+          "grid integration issues offshore wind"
+        ]
+      },
+      {
+        "code": "SQ-4",
+        "question": "What mitigation strategies (e.g., storage, forecasting, hybridization) are employed to address intermittency for utility‑scale solar PV versus offshore wind?",
+        "hypothesis": "Energy storage is a primary mitigation for solar PV, while offshore wind relies more on advanced forecasting and geographic dispersion, with hybrid solutions playing a complementary role.",
+        "target_sources": [
+          "academic",
+          "web"
+        ],
+        "search_queries": [
+          "solar PV storage solutions grid integration",
+          "offshore wind forecasting mitigation strategies",
+          "hybrid solar wind farms intermittency mitigation",
+          "energy storage offshore wind"
+        ]
+      }
+    ]
+  },
+  "evidence": [
+    {
+      "id": "E-001",
+      "sub_question_code": "SQ-1",
+      "source_type": "academic",
+      "source_name": "arXiv",
+      "title": "Large Interferometer For Exoplanets (LIFE): XIII. The Value of Combining Thermal Emission and Reflected Light for the Characterization of Earth Twins",
+      "url": "http://arxiv.org/abs/2406.13037v1",
+      "snippet": "Following the recommendations to NASA and ESA, the search for life on exoplanets will be a priority in the next decades. Two direct imaging space mission concepts are being developed: the Habitable Worlds Observatory (HWO) and the Large Interferometer for Exoplanets (LIFE). HWO focuses on reflected light spectra in the ultraviolet/visible/near-infrared (UV/VIS/NIR), while LIFE captures the mid-infrared (MIR) emission of temperate exoplanets. We a",
+      "full_excerpt": "Following the recommendations to NASA and ESA, the search for life on exoplanets will be a priority in the next decades. Two direct imaging space mission concepts are being developed: the Habitable Worlds Observatory (HWO) and the Large Interferometer for Exoplanets (LIFE). HWO focuses on reflected light spectra in the ultraviolet/visible/near-infrared (UV/VIS/NIR), while LIFE captures the mid-infrared (MIR) emission of temperate exoplanets. We assess the potential of HWO and LIFE in characterizing a cloud-free Earth twin orbiting a Sun-like star at 10 pc, both separately and synergistically, aiming to quantify the increase in information from joint atmospheric retrievals on a habitable planet. We perform Bayesian retrievals on simulated data from an HWO-like and a LIFE-like mission separately, then jointly, considering the baseline spectral resolutions currently assumed for these concepts and using two increasingly complex noise simulations. HWO would constrain H$_2$O, O$_2$, and O$_3$, in the atmosphere, with ~ 100 K uncertainty on the temperature profile. LIFE would constrain CO$_2$, H$_2$O, O$_3$ and provide constraints on the thermal atmospheric structure and surface temperature (~ 10 K uncertainty). Both missions would provide an upper limit on CH$_4$. Joint retrievals on HWO and LIFE data would accurately define the atmospheric thermal profile and planetary parameters, decisively constrain CO$_2$, H$_2$O, O$_2$, and O$_3$, and weakly constrain CO and CH$_4$. The detection significance is greater or equal to single-instrument retrievals. Both missions provide specific information to characterize a terrestrial habitable exoplanet, but the scientific yield is maximized with synergistic UV/VIS/NIR+MIR observations. Using HWO and LIFE together will provide stronger constraints on biosignatures and life indicators, potentially transforming the search for life in the universe.",
+      "content_hash": "9567484995cc9b66",
+      "metadata": {
+        "query": "life cycle greenhouse gas emissions utility scale solar PV",
+        "source_api": "arxiv",
+        "authors": [
+          "E. Alei",
+          "S. P. Quanz",
+          "B. S. Konrad",
+          "E. O. Garvin",
+          "V. Kofman"
+        ],
+        "published": "2024-06-18"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.8,
+      "retrieved_at": "2026-12-27T13:10:07.986182+00:00"
+    },
+    {
+      "id": "E-002",
+      "sub_question_code": "SQ-1",
+      "source_type": "academic",
+      "source_name": "arXiv",
+      "title": "Large Interferometer For Exoplanets (LIFE): IV. Ideal kernel-nulling array architectures for a space-based mid-infrared nulling interferometer",
+      "url": "http://arxiv.org/abs/2201.04891v3",
+      "snippet": "Aims: Optical interferometry from space for the purpose of detecting and characterising exoplanets is seeing a revival, specifically from missions such as the proposed Large Interferometer For Exoplanets (LIFE). A default assumption since the design studies of Darwin and TPF-I has been that the Emma X-array configuration is the optimal architecture for this goal. Here, we examine whether new advances in the field of nulling interferometry, such a",
+      "full_excerpt": "Aims: Optical interferometry from space for the purpose of detecting and characterising exoplanets is seeing a revival, specifically from missions such as the proposed Large Interferometer For Exoplanets (LIFE). A default assumption since the design studies of Darwin and TPF-I has been that the Emma X-array configuration is the optimal architecture for this goal. Here, we examine whether new advances in the field of nulling interferometry, such as the concept of kernel nulling, challenge this assumption. Methods: We develop a tool designed to derive the photon-limited signal to noise ratio of a large sample of simulated planets for different architecture configurations and beam combination schemes. We simulate four basic configurations: the double Bracewell/X-array, and kernel nullers with three, four and five telescopes respectively. Results: We find that a configuration of five telescopes in a pentagonal shape, using a five aperture kernel nulling scheme, outperforms the X-array design in both search (finding more planets) and characterisation (obtaining better signal, faster) when total collecting area is conserved. This is especially the case when trying to detect Earth twins (temperate, rocky planets in the habitable zone), showing a 23% yield increase over the X-array. On average, we find that a five telescope design receives 1.2 times the signal over the X-array design. Conclusions: With the results of this simulation, we conclude that the Emma X-array configuration may not be the best architecture choice for the upcoming LIFE mission, and that a five telescope design utilising kernel nulling concepts will likely provide better scientific return for the same collecting area, provided that technical solutions for the required achromatic phase shifts can be implemented.",
+      "content_hash": "79a60f1d3fd5ee1c",
+      "metadata": {
+        "query": "life cycle greenhouse gas emissions utility scale solar PV",
+        "source_api": "arxiv",
+        "authors": [
+          "Jonah T. Hansen",
+          "Michael J. Ireland",
+          "the LIFE Collaboration"
+        ],
+        "published": "2022-01-13"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.8,
+      "retrieved_at": "2026-12-27T13:10:07.986182+00:00"
+    },
+    {
+      "id": "E-003",
+      "sub_question_code": "SQ-1",
+      "source_type": "academic",
+      "source_name": "CrossRef",
+      "title": "A total fuel cycle approach to reducing greenhouse gas emissions: Solar generation technologies as greenhouse gas offsets in U.S. utility systems",
+      "url": "https://doi.org/10.1016/s0038-092x(96)00150-8",
+      "snippet": "Peer-reviewed work published in Solar Energy (1997) by Jennifer A. Martin.",
+      "full_excerpt": "Peer-reviewed work published in Solar Energy (1997) by Jennifer A. Martin.",
+      "content_hash": "d52f781430ec1a08",
+      "metadata": {
+        "query": "life cycle greenhouse gas emissions utility scale solar PV",
+        "source_api": "crossref",
+        "doi": "10.1016/s0038-092x(96)00150-8",
+        "journal": "Solar Energy",
+        "year": 1997,
+        "authors": [
+          "Jennifer A. Martin"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.76,
+      "retrieved_at": "2026-12-27T13:10:16.521426+00:00"
+    },
+    {
+      "id": "E-004",
+      "sub_question_code": "SQ-1",
+      "source_type": "academic",
+      "source_name": "CrossRef",
+      "title": "Life-cycle greenhouse gas emissions and net energy assessment of large-scale hydrogen production <i>via</i> electrolysis and solar PV",
+      "url": "https://doi.org/10.1039/d1ee01288f",
+      "snippet": "Environmental impacts and net-energy of hydrogen production via solar-electrolysis are highly sensitive to operating constraints and context specific variances.",
+      "full_excerpt": "Environmental impacts and net-energy of hydrogen production via solar-electrolysis are highly sensitive to operating constraints and context specific variances.",
+      "content_hash": "4d4a86672c1fecaf",
+      "metadata": {
+        "query": "life cycle greenhouse gas emissions utility scale solar PV",
+        "source_api": "crossref",
+        "doi": "10.1039/d1ee01288f",
+        "journal": "Energy &amp; Environmental Science",
+        "year": 2021,
+        "authors": [
+          "Graham Palmer",
+          "Ashley Roberts",
+          "Andrew Hoadley",
+          "Roger Dargaville"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.76,
+      "retrieved_at": "2026-12-27T13:10:16.521426+00:00"
+    },
+    {
+      "id": "E-005",
+      "sub_question_code": "SQ-1",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Life cycle greenhouse gas emissions and energy footprints of ...",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0306261922003403",
+      "snippet": "May 15, 2022 · We developed a comprehensive bottom-up life cycle assessment model to evaluate the life cycle GHG emissions and energy profiles of utility-scale solar photovoltaic (PV) system with lithium-ion battery storage to provide a consistent electricity supply to the grid with peak load options.",
+      "full_excerpt": "May 15, 2022 · We developed a comprehensive bottom-up life cycle assessment model to evaluate the life cycle GHG emissions and energy profiles of utility-scale solar photovoltaic (PV) system with lithium-ion battery storage to provide a consistent electricity supply to the grid with peak load options.",
+      "content_hash": "879dfc10c1578171",
+      "metadata": {
+        "query": "life cycle greenhouse gas emissions utility scale solar PV",
+        "domain": "sciencedirect.com"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:16.533426+00:00"
+    },
+    {
+      "id": "E-006",
+      "sub_question_code": "SQ-1",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Life Cycle Greenhouse Gas Emissions from Solar Photovoltaics",
+      "url": "https://docs.nlr.gov/docs/fy13osti/56487.pdf",
+      "snippet": "Over the last thirty years, hundreds of life cycle assessments (LCAs) have been conducted and published for a variety of residential and utility-scale solar photovoltaic (PV) systems.",
+      "full_excerpt": "Over the last thirty years, hundreds of life cycle assessments (LCAs) have been conducted and published for a variety of residential and utility-scale solar photovoltaic (PV) systems.",
+      "content_hash": "9ccb561324383ba4",
+      "metadata": {
+        "query": "life cycle greenhouse gas emissions utility scale solar PV",
+        "domain": "docs.nlr.gov"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:16.533426+00:00"
+    },
+    {
+      "id": "E-007",
+      "sub_question_code": "SQ-1",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "An Updated Life Cycle Assessment of Utility-Scale Solar ...An Updated Life Cycle Assessment of Utility-Scale Solar ...Assessment of the life cycle of photovoltaic solar ...Life-cycle greenhouse gas emissions and net energy assessment ...Reducing the environmental impact of large-scale photovoltaic ...",
+      "url": "https://research-hub.nlr.gov/en/publications/an-updated-life-cycle-assessment-of-utility-scale-solar-photovolt/",
+      "snippet": "We analyze and present results for four main metrics: cumulative energy demand (CED), greenhouse gas (GHG) emissions, energy payback time (EPBT), and carbon payback time (CPBT). We analyze and present results for four main LCA metrics: cumulative energy demand (CED), greenhouse gas (GHG) emissions, energy payback time (EPBT), and carbon payback time (CPBT). May 1, 2026 · Environmental indicators include life cycle greenhouse gas emissions, total energy demand, water use, and overall impact, whil",
+      "full_excerpt": "We analyze and present results for four main metrics: cumulative energy demand (CED), greenhouse gas (GHG) emissions, energy payback time (EPBT), and carbon payback time (CPBT). We analyze and present results for four main LCA metrics: cumulative energy demand (CED), greenhouse gas (GHG) emissions, energy payback time (EPBT), and carbon payback time (CPBT). May 1, 2026 · Environmental indicators include life cycle greenhouse gas emissions, total energy demand, water use, and overall impact, while economic performance is assessed through levelized cost of electricity (LCOE). Aug 19, 2021 · It is critical that the life cycle environmental impacts and net energy balance are assessed to ensure that solar-electrolysis can contribute to the deep decarbonisation of global energy. Mar 13, 2025 · This study conducts a comprehensive life cycle analysis of various PV technologies using primary data within a unified framework and explores different scenarios to assess the impact of technology and management on greenhouse gas (GHG) emissions and energy payback.",
+      "content_hash": "ff7eb10075b5a479",
+      "metadata": {
+        "query": "life cycle greenhouse gas emissions utility scale solar PV",
+        "domain": "research-hub.nlr.gov"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:16.533426+00:00"
+    },
+    {
+      "id": "E-008",
+      "sub_question_code": "SQ-1",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "An Updated Life Cycle Assessment of Utility-Scale Solar ...",
+      "url": "https://docs.nlr.gov/docs/fy24osti/87372.pdf",
+      "snippet": "We analyze and present results for four main LCA metrics: cumulative energy demand (CED), greenhouse gas (GHG) emissions, energy payback time (EPBT), and carbon payback time (CPBT).",
+      "full_excerpt": "We analyze and present results for four main LCA metrics: cumulative energy demand (CED), greenhouse gas (GHG) emissions, energy payback time (EPBT), and carbon payback time (CPBT).",
+      "content_hash": "11ac35b453621fe0",
+      "metadata": {
+        "query": "life cycle greenhouse gas emissions utility scale solar PV",
+        "domain": "docs.nlr.gov"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:16.533426+00:00"
+    },
+    {
+      "id": "E-009",
+      "sub_question_code": "SQ-1",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Assessment of the life cycle of photovoltaic solar ...",
+      "url": "https://www.sciencedirect.com/science/article/pii/S2666916126000411",
+      "snippet": "May 1, 2026 · Environmental indicators include life cycle greenhouse gas emissions, total energy demand, water use, and overall impact, while economic performance is assessed through levelized cost of electricity (LCOE).",
+      "full_excerpt": "May 1, 2026 · Environmental indicators include life cycle greenhouse gas emissions, total energy demand, water use, and overall impact, while economic performance is assessed through levelized cost of electricity (LCOE).",
+      "content_hash": "d37f9beacd2179de",
+      "metadata": {
+        "query": "life cycle greenhouse gas emissions utility scale solar PV",
+        "domain": "sciencedirect.com"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:16.533426+00:00"
+    },
+    {
+      "id": "E-010",
+      "sub_question_code": "SQ-2",
+      "source_type": "academic",
+      "source_name": "arXiv",
+      "title": "Determining offshore wind installation times using machine learning and open data",
+      "url": "http://arxiv.org/abs/1909.11313v2",
+      "snippet": "The installation process of offshore wind turbines requires the use of expensive jack-up vessels. These vessels regularly report their position via the Automatic Identification System (AIS). This paper introduces a novel approach of applying machine learning to AIS data from jack-up vessels. We apply the new method to 13 offshore wind farms in Danish, German and British waters. For each of the wind farms we identify individual turbine locations, ",
+      "full_excerpt": "The installation process of offshore wind turbines requires the use of expensive jack-up vessels. These vessels regularly report their position via the Automatic Identification System (AIS). This paper introduces a novel approach of applying machine learning to AIS data from jack-up vessels. We apply the new method to 13 offshore wind farms in Danish, German and British waters. For each of the wind farms we identify individual turbine locations, individual installation times, time in transit and time in harbor for the respective vessel. This is done in an automated way exclusively using AIS data with no prior knowledge of turbine locations, thus enabling a detailed description of the entire installation process.",
+      "content_hash": "eb135a72d98852e5",
+      "metadata": {
+        "query": "average capacity factor offshore wind",
+        "source_api": "arxiv",
+        "authors": [
+          "Bo Tranberg",
+          "Kasper Koops Kratmann",
+          "Jason Stege"
+        ],
+        "published": "2019-09-25"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.8,
+      "retrieved_at": "2026-12-27T13:10:07.639734+00:00"
+    },
+    {
+      "id": "E-011",
+      "sub_question_code": "SQ-2",
+      "source_type": "academic",
+      "source_name": "arXiv",
+      "title": "Frequency support Scheme based on parametrized power curve for de-loaded Wind Turbine under various wind speed",
+      "url": "http://arxiv.org/abs/2108.00589v1",
+      "snippet": "With increased wind power penetration in modern power systems, wind plants are required to provide frequency support similar to conventional plants. However, for the existing frequency regulation scheme of wind turbines, the control gains in the auxiliary frequency controller are difficult to set because of the compromise of the frequency regulation performance and the stable operation of wind turbines, especially when the wind speed remains vari",
+      "full_excerpt": "With increased wind power penetration in modern power systems, wind plants are required to provide frequency support similar to conventional plants. However, for the existing frequency regulation scheme of wind turbines, the control gains in the auxiliary frequency controller are difficult to set because of the compromise of the frequency regulation performance and the stable operation of wind turbines, especially when the wind speed remains variable. This paper proposes a novel frequency regulation scheme (FRS) for de-loaded wind turbines. Instead of an auxiliary frequency controller, frequency support is provided by modifying the parametrized power versus rotor speed curve, including the inertia power versus rotor speed curve and the droop power versus rotor speed curve. The advantage of the proposed scheme is that it does not contain any control gains and generally adapts to different wind speeds. Further, the proposed scheme can work for the whole section of wind speed without wind speed measurement information. The compared simulation results demonstrate the scheme improves the system frequency response while ensuring the stable operation of doubly-fed induction generators (DFIGs)-based variable-speed wind turbines (VSWTs) under various wind conditions. Furthermore, the scheme prevents rotor speed overdeceleration even when the wind speed decreases during frequency regulation control.",
+      "content_hash": "8e93ce7ecc09cd74",
+      "metadata": {
+        "query": "average capacity factor offshore wind",
+        "source_api": "arxiv",
+        "authors": [
+          "Cheng Zhong",
+          "Yueming Lv",
+          "Huayi Li",
+          "JiKai Chen",
+          "Yang Li"
+        ],
+        "published": "2021-08-02"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.8,
+      "retrieved_at": "2026-12-27T13:10:07.639734+00:00"
+    },
+    {
+      "id": "E-012",
+      "sub_question_code": "SQ-2",
+      "source_type": "academic",
+      "source_name": "CrossRef",
+      "title": "Optimization of the capacity factor of energy ships for far-offshore wind energy conversion using weather-routing",
+      "url": "https://doi.org/10.70675/207f4f0cz16a4z4998za2d7ze5437846ce22",
+      "snippet": "Optimisation du facteur de capacité des voilier hydro-éolien pour la conversion de l'énergie éolienne en mer en utilisant le routage météo Le navire à énergie est un concept relativement nouveau pour la récolte d'énergie éolienne offshore. Il s'agit d'un navire propulsé par le vent qui produit de l'électricité à l'aide de turbines hydrauliques fixées sous sa coque. Étant donné que le navire énergétique n'est pas connecté au réseau, l'énergie géné",
+      "full_excerpt": "Optimisation du facteur de capacité des voilier hydro-éolien pour la conversion de l'énergie éolienne en mer en utilisant le routage météo Le navire à énergie est un concept relativement nouveau pour la récolte d'énergie éolienne offshore. Il s'agit d'un navire propulsé par le vent qui produit de l'électricité à l'aide de turbines hydrauliques fixées sous sa coque. Étant donné que le navire énergétique n'est pas connecté au réseau, l'énergie générée est stockée à bord (par exemple, à l'aide de batteries ou par conversion en hydrogène à l'aide d'un électrolyseur). Un avantage clé du navire énergétique est qu'il est mobile. Par conséquent, sa trajectoire peut être optimisée à l'aide d'un routage météorologique afin de maximiser la production d'énergie, ce qui est l'objet de cette thèse. L'analyse de la thèse est basée sur des simulations numériques. Le logiciel de routage météo est une versionmodifiée de QtVlm dans laquelle l'objectif d'optimisation a été remplacé par la maximisation de la production d'énergie. Le vaisseau énergétique est modélisé dans le logiciel par une polaire de vitesse et une polaire de production d'énergie. Les données de vent sont basées sur le jeu de données de vent ECMWF ERA-5. Le concept de navire à énergie est particulièrement bien adapté à la récolte de la conversion d'énergie éolienne dans le lointain au large. Par conséquent, le facteur de capacité des navires à énergie déployés dans l'océan Atlantique Nord est d'abord étudié. Les résultats montrent qu'un facteur de capacité de 70 % peut être atteint (moyenne annuelle). Elle est similaire à celle des parcs éoliens offshore flottants qui seraient déployés dans la même zone. Les navires à énergie peuvent également être utilisés pour l'alimentation électrique des îles et des communautés côtières. Par conséquent, le facteur de capacité des navires à énergie déployés à proximité du littoral est également étudié. Deux études de cas sont envisagées",
+      "content_hash": "826a5a202140b6be",
+      "metadata": {
+        "query": "average capacity factor offshore wind",
+        "source_api": "crossref",
+        "doi": "10.70675/207f4f0cz16a4z4998za2d7ze5437846ce22",
+        "journal": "",
+        "year": null,
+        "authors": [
+          "Roshamida Binti Abd Jamil"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.76,
+      "retrieved_at": "2026-12-27T13:10:11.767189+00:00"
+    },
+    {
+      "id": "E-013",
+      "sub_question_code": "SQ-2",
+      "source_type": "academic",
+      "source_name": "CrossRef",
+      "title": "Immature Offshore Wind Technology: UK Life Cycle Capacity Factor Analysis",
+      "url": "https://doi.org/10.1002/we.2939",
+      "snippet": "ABSTRACT By multivariate econometric analysis of UK offshore wind farms, we demonstrate a life cycle effect of the capacity factor of offshore wind. From the bathtub curve findings in reliability engineering, we would expect a long, flat segment of stable operation in the middle of the life cycle production schedule. Our general findings deviate from the standard curve as it does not have a long segment where production is stable. Production star",
+      "full_excerpt": "ABSTRACT By multivariate econometric analysis of UK offshore wind farms, we demonstrate a life cycle effect of the capacity factor of offshore wind. From the bathtub curve findings in reliability engineering, we would expect a long, flat segment of stable operation in the middle of the life cycle production schedule. Our general findings deviate from the standard curve as it does not have a long segment where production is stable. Production starts falling too early. Lack of stable operation period is harmful to wind farm economics. It indicates immature technology and a potential for improvement. We examine the effect life cycle production schedules have on project economics and compare with a common assumption of a flat production schedule. We find that project profitability (net present value) is very sensitive to the life cycle profile of production.",
+      "content_hash": "57e046323c500070",
+      "metadata": {
+        "query": "average capacity factor offshore wind",
+        "source_api": "crossref",
+        "doi": "10.1002/we.2939",
+        "journal": "Wind Energy",
+        "year": 2024,
+        "authors": [
+          "Sindre Lorentzen",
+          "Petter Osmundsen",
+          "Li Lu"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.76,
+      "retrieved_at": "2026-12-27T13:10:11.767189+00:00"
+    },
+    {
+      "id": "E-014",
+      "sub_question_code": "SQ-2",
+      "source_type": "academic",
+      "source_name": "PubMed",
+      "title": "Towards high resolution, validated and open global wind power assessments.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/41530134/",
+      "snippet": "Towards high resolution, validated and open global wind power assessments. — Published in Nature communications (2026 Jan 14). Authors: Peña-Sánchez EU, Dunkel P, Winkler C, Heinrichs H.",
+      "full_excerpt": "Towards high resolution, validated and open global wind power assessments. — Published in Nature communications (2026 Jan 14). Authors: Peña-Sánchez EU, Dunkel P, Winkler C, Heinrichs H.",
+      "content_hash": "2f7127bba9bce0ed",
+      "metadata": {
+        "query": "average capacity factor offshore wind",
+        "source_api": "pubmed",
+        "pmid": "41530134",
+        "journal": "Nature communications",
+        "pubdate": "2026 Jan 14",
+        "authors": [
+          "Peña-Sánchez EU",
+          "Dunkel P",
+          "Winkler C",
+          "Heinrichs H"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.78,
+      "retrieved_at": "2026-12-27T13:10:09.360588+00:00"
+    },
+    {
+      "id": "E-015",
+      "sub_question_code": "SQ-2",
+      "source_type": "academic",
+      "source_name": "PubMed",
+      "title": "Investigation of a staggered dual-rotor wound field synchronous motor for offshore wind turbine full-scale testing platforms.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/40835656/",
+      "snippet": "Investigation of a staggered dual-rotor wound field synchronous motor for offshore wind turbine full-scale testing platforms. — Published in Scientific reports (2025 Aug 20). Authors: Xue Y, Qin S, Qi C, Wang N.",
+      "full_excerpt": "Investigation of a staggered dual-rotor wound field synchronous motor for offshore wind turbine full-scale testing platforms. — Published in Scientific reports (2025 Aug 20). Authors: Xue Y, Qin S, Qi C, Wang N.",
+      "content_hash": "5654e5bc202f420b",
+      "metadata": {
+        "query": "average capacity factor offshore wind",
+        "source_api": "pubmed",
+        "pmid": "40835656",
+        "journal": "Scientific reports",
+        "pubdate": "2025 Aug 20",
+        "authors": [
+          "Xue Y",
+          "Qin S",
+          "Qi C",
+          "Wang N"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.78,
+      "retrieved_at": "2026-12-27T13:10:09.360588+00:00"
+    },
+    {
+      "id": "E-016",
+      "sub_question_code": "SQ-2",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Global offshore wind capacity factor 2024 | Statista",
+      "url": "https://www.statista.com/statistics/1368679/global-offshore-wind-capacity-factor/",
+      "snippet": "Average capacity factor for offshore wind power worldwide from 2010 to 2024\nGlobal offshore wind capacity factor 2010-2024\n|Last update: Oct 6, 2025\nRegion: Worldwide\nSurvey time period: 2010 to 2024\nWe’re happy to help\nGet in touch with us for additional information\nFeel free to contact us anytime. We will respond to your inquiry as quickly as possible.",
+      "full_excerpt": "Average capacity factor for offshore wind power worldwide from 2010 to 2024\nGlobal offshore wind capacity factor 2010-2024\n|Last update: Oct 6, 2025\nRegion: Worldwide\nSurvey time period: 2010 to 2024\nWe’re happy to help\nGet in touch with us for additional information\nFeel free to contact us anytime. We will respond to your inquiry as quickly as possible.",
+      "content_hash": "e1ab8a6098c58e43",
+      "metadata": {
+        "query": "average capacity factor offshore wind",
+        "domain": "statista.com"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:17.399186+00:00"
+    },
+    {
+      "id": "E-017",
+      "sub_question_code": "SQ-2",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Wind Power Numbers | WindEurope",
+      "url": "https://www.windeurope.org/about-wind/daily-wind/capacity-factors",
+      "snippet": "2 days ago · The capacity factor is the average power generated by wind divided by its peak capacity.",
+      "full_excerpt": "2 days ago · The capacity factor is the average power generated by wind divided by its peak capacity.",
+      "content_hash": "a96fd05e137972d9",
+      "metadata": {
+        "query": "average capacity factor offshore wind",
+        "domain": "windeurope.org"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:17.399186+00:00"
+    },
+    {
+      "id": "E-018",
+      "sub_question_code": "SQ-2",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Wind Capacity Factor: Onshore vs Offshore, Values, Formula",
+      "url": "https://courses.renewablesvaluationinstitute.com/pages/academy/wind-capacity-factor",
+      "snippet": "Nov 28, 2026 · Wind capacity factor: 36% for new onshore and 41% for new offshore wind farms worldwide. Formula, values by country and by month, and what drives them.",
+      "full_excerpt": "Nov 28, 2026 · Wind capacity factor: 36% for new onshore and 41% for new offshore wind farms worldwide. Formula, values by country and by month, and what drives them.",
+      "content_hash": "8ec0646c1c57a287",
+      "metadata": {
+        "query": "average capacity factor offshore wind",
+        "domain": "courses.renewablesvaluationinstitute.com"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:17.399186+00:00"
+    },
+    {
+      "id": "E-019",
+      "sub_question_code": "SQ-2",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Offshore Wind Statistics 2026: Capacity by Country, Auction ...",
+      "url": "https://axis-intelligence.com/offshore-wind-statistics/",
+      "snippet": "Sep 6, 2026 · Offshore Fleet Intensity (OFI) — offshore capacity as a share of a country’s total wind fleet, an Axis Intelligence Research calculation on the IRENA onshore and offshore tables — tells you who has bet on it.",
+      "full_excerpt": "Sep 6, 2026 · Offshore Fleet Intensity (OFI) — offshore capacity as a share of a country’s total wind fleet, an Axis Intelligence Research calculation on the IRENA onshore and offshore tables — tells you who has bet on it.",
+      "content_hash": "36cf94b42c67a2d8",
+      "metadata": {
+        "query": "average capacity factor offshore wind",
+        "domain": "axis-intelligence.com"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:17.399186+00:00"
+    },
+    {
+      "id": "E-020",
+      "sub_question_code": "SQ-2",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "UK offshore wind capacity factors – Energy Numbers",
+      "url": "https://energynumbers.info/uk-offshore-wind-capacity-factors",
+      "snippet": "Dec 9, 2026 · Here are the average capacity factors for offshore wind farms in UK waters, newly updated to include data to the end of November 2026 (though there are still some figures to come through for the most recent couple of months, but only for the smaller windfarms).",
+      "full_excerpt": "Dec 9, 2026 · Here are the average capacity factors for offshore wind farms in UK waters, newly updated to include data to the end of November 2026 (though there are still some figures to come through for the most recent couple of months, but only for the smaller windfarms).",
+      "content_hash": "72252eb7d092c995",
+      "metadata": {
+        "query": "average capacity factor offshore wind",
+        "domain": "energynumbers.info"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:17.399186+00:00"
+    },
+    {
+      "id": "E-021",
+      "sub_question_code": "SQ-2",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Utility-Scale PV | Electricity | 2024 | ATB | NLR",
+      "url": "https://atb.nlr.gov/electricity/2024/utility-scale_pv",
+      "snippet": "Utility-Scale PV\nUnits using capacity above represent kWAC.\n2024 ATB data for utility-scale solar photovoltaics (PV) are shown above, with a base year of 2022. The Base Year estimates rely on modeled capital expenditures (CAPEX) and operation and maintenance (O&M) cost estimates benchmarked with industry and historical data. Capacity factor is estimated for 10 resource classes, binned by mean global horizontal irradi",
+      "full_excerpt": "Utility-Scale PV\nUnits using capacity above represent kWAC.\n2024 ATB data for utility-scale solar photovoltaics (PV) are shown above, with a base year of 2022. The Base Year estimates rely on modeled capital expenditures (CAPEX) and operation and maintenance (O&M) cost estimates benchmarked with industry and historical data. Capacity factor is estimated for 10 resource classes, binned by mean global horizontal irradiance (GHI) in the United States. The 2024 ATB presents capacity factor estimates that encompass a range associated with advanced, moderate, and conservative technology innovation scenarios across the United States. Future year projections are derived from bottom-up benchmarking of PV CAPEX and bottom-up engineering analysis of O&M costs. The year 2023 reflects the most recent historical data, derived from benchmarks made in the first quarter of 2023. Specific projections are made for 2035 and 2050 only. Straight lines interpolate between the 2023 and 2035 values and between the 2035 and 2050 values. Cost fluctuations that may occur between each set of years are not represented, such as the fluctuations because of policy and market conditions that occurred after the first quarter of 2023. In the Advanced Scenario, Markets Case, the levelized cost of building and operating the project can be lower than the levelized value of the federal tax credit, which results in some levelized cost of energy (LCOE) values below zero.\nThe three scenarios for technology innovation are as follows:\n- Conservative Technology Innovation Scenario (Conservative Scenario): lower levels of research and development (R&D) investment with minimal technology advancement and global module pricing consistent with the Base Year\n- Moderate Technology Innovation Scenario (Moderate Scenario): R&D investment continuing at similar levels as today, with current industry technology roadmaps achieved but no substantial innovations or new technologies introduced to the market\n- Advanced Technology Innovation Scenario (Advanced Scenario): an increase in R&D spending that generates substantial innovation, allowing historical rates of development to continue.\nDetailed descriptions of the scenarios are presented in the Scenario Descriptions section.\nResource Categorization\nThe 2024 ATB provides the average capacity factor for 10 resource categories in the United States, binned by mean GHI. Average capacity factors are calculated using county-level capacity factor averages from the Renewable Energy Potential (reV) model for 1998–2021 (inclusive) of the National Solar Radiation Database (NSRDB). The NSRDB provides modeled spatiotemporal solar irradiance resource data at 4-kilometer (km) spatial resolution and 0.5-hour temporal resolution. The county-level mean GHI is calculated by aggregating each NSRDB point’s multiyear mean GHI to provide a county’s mean GHI for all years included in the analysis. The U.S. average capacity factor for each resource category is weighted by the land",
+      "content_hash": "a2a301d7dc61bba2",
+      "metadata": {
+        "query": "utility scale solar PV capacity factor",
+        "domain": "atb.nlr.gov"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:17.569644+00:00"
+    },
+    {
+      "id": "E-022",
+      "sub_question_code": "SQ-2",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Utility-Scale PV | Electricity | 2025 | ATB | NLR",
+      "url": "https://atb.nlr.gov/electricity/2025/utility-scale_pv",
+      "snippet": "Utility-Scale PV\nUnits using capacity above represent kWAC.\n2025 Annual Technology Baseline (ATB) data for utility-scale solar photovoltaics (PV) are shown above, with a base year of 2023. The Base Year estimates rely on modeled capital expenditures (CAPEX) and operations and maintenance (O&M) cost estimates benchmarked with industry and historical data. Capacity factor is estimated for 10 resource classes, binned by",
+      "full_excerpt": "Utility-Scale PV\nUnits using capacity above represent kWAC.\n2025 Annual Technology Baseline (ATB) data for utility-scale solar photovoltaics (PV) are shown above, with a base year of 2023. The Base Year estimates rely on modeled capital expenditures (CAPEX) and operations and maintenance (O&M) cost estimates benchmarked with industry and historical data. Capacity factor is estimated for 10 resource classes, binned by mean global horizontal irradiance (GHI) in the United States. Estimates of capacity factor that encompass a range associated with advanced, moderate, and conservative technology innovation scenarios across the United States are also presented. The 2025 utility-scale solar PV ATB, for the first time, has analyses for a Research and Development (R&D) cost drivers case and a broader Expanded cost drivers case with each having assumptions for the set of underlying drivers that affect costs:\n- R&D cost drivers case: Estimates costs based on R&D-driven improvements only, as applied to technologies and conditions existing during the most recent year with historical data.\n- Expanded cost drivers case: Estimates costs based on R&D-driven improvements plus other cost drivers, such as changing market and supply chain conditions.\nThese definitions are explained further on the Financial Cases & Methods page. Future year projections for each cost drivers case are derived from bottom-up benchmarking of PV CAPEX and bottom-up engineering analysis of O&M costs. The year 2024 reflects the most recent historical data, derived from benchmarks made in the first quarter of 2024. Specific projections are made for 2030, 2040, 2050, and 2060. Straight lines interpolate between the 2024 and 2030 values, between the 2030 and 2040 values, between the 2040 and 2050 values, and between the 2050 and 2060 values. Cost fluctuations that may occur between each set of years are not represented, such as the fluctuations because of policy and market conditions that occurred after the first quarter of 2024. \nEach cost drivers case has three projection scenarios for technology advancement and evolution as follows:\n- Conservative Scenario: lower levels of R&D investment with minimal technology advancement and market conditions that result in domestically produced PV components\n- Moderate Scenario: R&D investment continuing at similar levels as today, with corresponding levels of technological advancement, and market conditions allowing for component price reductions consistent with trends from the past several years\n- Advanced Scenario: an increase in R&D spending generates substantial innovation that drives down costs; market conditions reflect improved access to global markets.\nDetailed descriptions of the scenarios are presented in the Scenario Descriptions section. Costs within any given year and for any given project can vary based on site-specific or larger market factors. The chart below shows the 2025 ATB R&D and Expanded cases' CAPEX trajectories for utility-scale",
+      "content_hash": "25b70a59babe8c6a",
+      "metadata": {
+        "query": "utility scale solar PV capacity factor",
+        "domain": "atb.nlr.gov"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:17.569644+00:00"
+    },
+    {
+      "id": "E-023",
+      "sub_question_code": "SQ-2",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Utility-Scale Solar Data Update | Energy Markets & Planning",
+      "url": "https://emp.lbl.gov/utility-scale-solar/",
+      "snippet": "Lawrence Berkeley National Laboratory compiled and synthesized empirical data on the U.S. utility-scale solar sector.",
+      "full_excerpt": "Lawrence Berkeley National Laboratory compiled and synthesized empirical data on the U.S. utility-scale solar sector.",
+      "content_hash": "0b410e41c5610284",
+      "metadata": {
+        "query": "utility scale solar PV capacity factor",
+        "domain": "emp.lbl.gov"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:17.569644+00:00"
+    },
+    {
+      "id": "E-024",
+      "sub_question_code": "SQ-2",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Utility-Scale Solar - Lawrence Berkeley National Laboratory",
+      "url": "https://emp.lbl.gov/sites/default/files/emp-files/utility_scale_solar_2023_edition_slides.pdf",
+      "snippet": "Utility-scale solar contributed 63% of cumulative solar capacity (and 72% of solar generation) in 2022; this share is projected to rise above 67% by 2025 and 73% by 2033.",
+      "full_excerpt": "Utility-scale solar contributed 63% of cumulative solar capacity (and 72% of solar generation) in 2022; this share is projected to rise above 67% by 2025 and 73% by 2033.",
+      "content_hash": "65c38f598f39d66b",
+      "metadata": {
+        "query": "utility scale solar PV capacity factor",
+        "domain": "emp.lbl.gov"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:17.569644+00:00"
+    },
+    {
+      "id": "E-025",
+      "sub_question_code": "SQ-2",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Utility-Scale Solar Photovoltaic Power Plants",
+      "url": "https://ppp.worldbank.org/sites/default/files/2022-03/IFC_Solar_Report_Web__08_05.pdf",
+      "snippet": "This guide covers the key building blocks to developing a successful utility-scale solar power project (the threshold for “utility-scale” depends on the market, but generally at least 5 MW).",
+      "full_excerpt": "This guide covers the key building blocks to developing a successful utility-scale solar power project (the threshold for “utility-scale” depends on the market, but generally at least 5 MW).",
+      "content_hash": "3b20aaea577692ca",
+      "metadata": {
+        "query": "utility scale solar PV capacity factor",
+        "domain": "ppp.worldbank.org"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:17.569644+00:00"
+    },
+    {
+      "id": "E-026",
+      "sub_question_code": "SQ-3",
+      "source_type": "academic",
+      "source_name": "arXiv",
+      "title": "UMG silicon for solar PV: from defects detection to PV module degradation",
+      "url": "http://arxiv.org/abs/2101.08019v2",
+      "snippet": "Upgraded metallurgical grade silicon (UMG-Si) for photovoltaic (PV) solar applications has been manufactured through the metallurgical route by means of the process developed by Ferrosolar. In an ambitious mass production test, performed in commercial solar cells and modules production lines, the silicon was proven to be appropriate for photovoltaics applications (Fornies et al., 2019 Mass production test of solar cells and modules made of 100% u",
+      "full_excerpt": "Upgraded metallurgical grade silicon (UMG-Si) for photovoltaic (PV) solar applications has been manufactured through the metallurgical route by means of the process developed by Ferrosolar. In an ambitious mass production test, performed in commercial solar cells and modules production lines, the silicon was proven to be appropriate for photovoltaics applications (Fornies et al., 2019 Mass production test of solar cells and modules made of 100% umg silicon. 20.76% record efficiency. Energies 12), reaching, in a conventional production line, up to 20.76% of solar cell efficiency with multicrystalline cells made of 100% UMG silicon. In this paper we present more results from the mentioned massive test. Defect engineering is being applied to improve the bulk lifetime of the UMG wafers and to guide in the identification of the limiting defects in the material. Moreover, the modules produced with 100% UMG silicon solar cells were installed together with the modules produced in the same production line with polysilicon material to assess the degradation of the UMG silicon when compared to polysilicon. After 24 months of outdoor PV generation, the degradation, in terms of Performance Ratio at 25C (25PR) diminution, has been the same for both types of modules. Additionally, a Life Cycle Assessment (LCA) has been performed for this UMG silicon and state-of-the-art Siemens polysilicon to compare the environmental impact of both silicon feedstocks. The results presented in this paper; chemical analysis of wafers, defect engineering, low degradation, average efficiency and environmental assessment, lead to a complete study of UMG silicon, confirming its potential to be used as raw material for PV applications.",
+      "content_hash": "e3380362595ffc48",
+      "metadata": {
+        "query": "solar PV intermittency challenges grid integration",
+        "source_api": "arxiv",
+        "authors": [
+          "Eduardo Fornies",
+          "Carlos del Canizo",
+          "Laura Mendez",
+          "Alejandro Souto",
+          "Antonio Perez-Vazquez"
+        ],
+        "published": "2021-01-20"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.8,
+      "retrieved_at": "2026-12-27T13:10:12.542829+00:00"
+    },
+    {
+      "id": "E-027",
+      "sub_question_code": "SQ-3",
+      "source_type": "academic",
+      "source_name": "arXiv",
+      "title": "SEP environment in the inner heliosphere from Solar Orbiter and Parker Solar Probe",
+      "url": "http://arxiv.org/abs/2408.02330v1",
+      "snippet": "The Sun drives a supersonic wind which inflates a giant plasma bubble in our very local interstellar neighborhood, the heliosphere. It is bathed in an extremely variable background of energetic ions and electrons which originate from a number of sources. Solar energetic particles (SEPs) are accelerated in the vicinity of the Sun, whereas shocks driven by solar disturbances are observed to accelerate energetic storm particles (ESPs). Moreover, a d",
+      "full_excerpt": "The Sun drives a supersonic wind which inflates a giant plasma bubble in our very local interstellar neighborhood, the heliosphere. It is bathed in an extremely variable background of energetic ions and electrons which originate from a number of sources. Solar energetic particles (SEPs) are accelerated in the vicinity of the Sun, whereas shocks driven by solar disturbances are observed to accelerate energetic storm particles (ESPs). Moreover, a dilute population with a distinct composition forms the anomalous cosmic rays (ACRs) which are of a mixed interstellar-heliospheric origin. Particles are also accelerated at planetary bow shocks. We will present recent observations of energetic particles by Solar Orbiter and Parker Solar Probe, as well as other spacecraft that allow us to study the acceleration and transport of energetic particles at multiple locations in the inner heliosphere.",
+      "content_hash": "6f624a9b8885b7f6",
+      "metadata": {
+        "query": "solar PV intermittency challenges grid integration",
+        "source_api": "arxiv",
+        "authors": [
+          "Robert F. Wimmer-Schweingruber",
+          "Javier Rodriguez-Pacheco",
+          "George C. Ho",
+          "Christina M. Cohen",
+          "Glenn M. Mason"
+        ],
+        "published": "2024-08-05"
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.8,
+      "retrieved_at": "2026-12-27T13:10:12.542829+00:00"
+    },
+    {
+      "id": "E-028",
+      "sub_question_code": "SQ-3",
+      "source_type": "academic",
+      "source_name": "CrossRef",
+      "title": "Assessment of Malaysia's Large‐Scale Solar Projects: Power System Analysis for Solar PV Grid Integration",
+      "url": "https://doi.org/10.1002/gch2.201900060",
+      "snippet": "Abstract Malaysia targets to become the second‐largest producer of solar photovoltaic (PV) in the world by increasing the current output from 12% to 20% in 2020. The government also expects to achieve 45% reduction of greenhouse gas emission by 2030 through renewable energy mainly by solar PV. Large‐scale solar (LSS) aims to produce 2.5 GW, which contributes to 10% of the nation's electricity demands. The LSS system is held back by the grid‐scale",
+      "full_excerpt": "Abstract Malaysia targets to become the second‐largest producer of solar photovoltaic (PV) in the world by increasing the current output from 12% to 20% in 2020. The government also expects to achieve 45% reduction of greenhouse gas emission by 2030 through renewable energy mainly by solar PV. Large‐scale solar (LSS) aims to produce 2.5 GW, which contributes to 10% of the nation's electricity demands. The LSS system is held back by the grid‐scale integration, transmission, and distribution infrastructure. Thus, power system analysis is crucial to achieve optimization in LSS to power grid integration. This paper investigates various power system analysis models and recommends an optimized configuration based on Malaysia's LSS scenario. In stage 1, an optimal PV sizing is carried out based on real data of LSS installation in different locations. In stage 2, power analysis is carried out using to analyze the potential difference variation when connected to a nine‐bus power system. The potential variation at each bus of the system is assessed and hence provides a feasibility statement on the most effective configurations for LSS–grid integration. This paper serves as the reference model for LSS–grid integration in Malaysia and is expected to be replicated in the other countries with similar conditions.",
+      "content_hash": "444686b570f7a3f8",
+      "metadata": {
+        "query": "solar PV intermittency challenges grid integration",
+        "source_api": "crossref",
+        "doi": "10.1002/gch2.201900060",
+        "journal": "Global Challenges",
+        "year": 2019,
+        "authors": [
+          "Rehan Khan",
+          "Yun Ii Go"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.76,
+      "retrieved_at": "2026-12-27T13:10:17.838580+00:00"
+    },
+    {
+      "id": "E-029",
+      "sub_question_code": "SQ-3",
+      "source_type": "academic",
+      "source_name": "CrossRef",
+      "title": "Grid integration, performance, and maintenance of solar PV power systems",
+      "url": "https://doi.org/10.1016/b978-0-12-817626-9.00010-1",
+      "snippet": "Peer-reviewed work published in Solar PV Power (2021) by Rabindra Satpathy, Venkateswarlu Pamuru.",
+      "full_excerpt": "Peer-reviewed work published in Solar PV Power (2021) by Rabindra Satpathy, Venkateswarlu Pamuru.",
+      "content_hash": "74ec760da9315d46",
+      "metadata": {
+        "query": "solar PV intermittency challenges grid integration",
+        "source_api": "crossref",
+        "doi": "10.1016/b978-0-12-817626-9.00010-1",
+        "journal": "Solar PV Power",
+        "year": 2021,
+        "authors": [
+          "Rabindra Satpathy",
+          "Venkateswarlu Pamuru"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.76,
+      "retrieved_at": "2026-12-27T13:10:17.838580+00:00"
+    },
+    {
+      "id": "E-030",
+      "sub_question_code": "SQ-3",
+      "source_type": "academic",
+      "source_name": "PubMed",
+      "title": "Enhancing Solar Power Forecasting Accuracy Using HMPCS and Machine Learning Techniques: An Applied Study.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42764802/",
+      "snippet": "Enhancing Solar Power Forecasting Accuracy Using HMPCS and Machine Learning Techniques: An Applied Study. — Published in F1000Research (2026). Authors: Abdul-Hussein Aziz A, Abbas IT.",
+      "full_excerpt": "Enhancing Solar Power Forecasting Accuracy Using HMPCS and Machine Learning Techniques: An Applied Study. — Published in F1000Research (2026). Authors: Abdul-Hussein Aziz A, Abbas IT.",
+      "content_hash": "5dcff7bfcb65b3d9",
+      "metadata": {
+        "query": "solar PV intermittency challenges grid integration",
+        "source_api": "pubmed",
+        "pmid": "42764802",
+        "journal": "F1000Research",
+        "pubdate": "2026",
+        "authors": [
+          "Abdul-Hussein Aziz A",
+          "Abbas IT"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.78,
+      "retrieved_at": "2026-12-27T13:10:13.571742+00:00"
+    },
+    {
+      "id": "E-031",
+      "sub_question_code": "SQ-3",
+      "source_type": "academic",
+      "source_name": "PubMed",
+      "title": "Application of machine learning decision tree based power switching control for a standalone PV system with grid support.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42469288/",
+      "snippet": "Application of machine learning decision tree based power switching control for a standalone PV system with grid support. — Published in Scientific reports (2026 Jul 17). Authors: Pushpa KR, Geetha RS.",
+      "full_excerpt": "Application of machine learning decision tree based power switching control for a standalone PV system with grid support. — Published in Scientific reports (2026 Jul 17). Authors: Pushpa KR, Geetha RS.",
+      "content_hash": "8d03cccb09e8b429",
+      "metadata": {
+        "query": "solar PV intermittency challenges grid integration",
+        "source_api": "pubmed",
+        "pmid": "42469288",
+        "journal": "Scientific reports",
+        "pubdate": "2026 Jul 17",
+        "authors": [
+          "Pushpa KR",
+          "Geetha RS"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.78,
+      "retrieved_at": "2026-12-27T13:10:13.571742+00:00"
+    },
+    {
+      "id": "E-032",
+      "sub_question_code": "SQ-4",
+      "source_type": "academic",
+      "source_name": "PubMed",
+      "title": "Techno-economic optimization and sensitivity analysis of a hybrid renewable microgrid for local market electrification in developing countries.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42304105/",
+      "snippet": "Techno-economic optimization and sensitivity analysis of a hybrid renewable microgrid for local market electrification in developing countries. — Published in Scientific reports (2026 Jun 16). Authors: Biswas D, Ali MF, Alam MS, Obaidi O.",
+      "full_excerpt": "Techno-economic optimization and sensitivity analysis of a hybrid renewable microgrid for local market electrification in developing countries. — Published in Scientific reports (2026 Jun 16). Authors: Biswas D, Ali MF, Alam MS, Obaidi O.",
+      "content_hash": "1cfff9a6c08395e1",
+      "metadata": {
+        "query": "solar PV storage solutions grid integration",
+        "source_api": "pubmed",
+        "pmid": "42304105",
+        "journal": "Scientific reports",
+        "pubdate": "2026 Jun 16",
+        "authors": [
+          "Biswas D",
+          "Ali MF",
+          "Alam MS",
+          "Obaidi O"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.78,
+      "retrieved_at": "2026-12-27T13:10:18.575795+00:00"
+    },
+    {
+      "id": "E-033",
+      "sub_question_code": "SQ-4",
+      "source_type": "academic",
+      "source_name": "PubMed",
+      "title": "Techno-Economic Assessment of a Hydrogen-Assisted Hybrid Renewable Microgrid with Fuel Cells for Off-Grid Electrification.",
+      "url": "https://pubmed.ncbi.nlm.nih.gov/42273615/",
+      "snippet": "Techno-Economic Assessment of a Hydrogen-Assisted Hybrid Renewable Microgrid with Fuel Cells for Off-Grid Electrification. — Published in Global challenges (Hoboken, NJ) (2026 Jun). Authors: Hasan T, Das P, Ali MF, Alam MS.",
+      "full_excerpt": "Techno-Economic Assessment of a Hydrogen-Assisted Hybrid Renewable Microgrid with Fuel Cells for Off-Grid Electrification. — Published in Global challenges (Hoboken, NJ) (2026 Jun). Authors: Hasan T, Das P, Ali MF, Alam MS.",
+      "content_hash": "a222da1745db75ee",
+      "metadata": {
+        "query": "solar PV storage solutions grid integration",
+        "source_api": "pubmed",
+        "pmid": "42273615",
+        "journal": "Global challenges (Hoboken, NJ)",
+        "pubdate": "2026 Jun",
+        "authors": [
+          "Hasan T",
+          "Das P",
+          "Ali MF",
+          "Alam MS"
+        ]
+      },
+      "credibility_tier": "high",
+      "relevance_score": 0.78,
+      "retrieved_at": "2026-12-27T13:10:18.575795+00:00"
+    },
+    {
+      "id": "E-034",
+      "sub_question_code": "SQ-4",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Quantifying Supply-Side Mitigation Strategies for Offshore ...",
+      "url": "https://www.mdpi.com/1996-1073/19/4/955",
+      "snippet": "Feb 12, 2026 · This study addresses these gaps by systematically quantifying the potential of three supply-side mitigation strategies: (i) spatial diversification of wind farm locations, (ii) advances in wind turbine technology, and (iii) reductions in downtime and wake losses, to minimize the number and duration of wind energy droughts across 40 key ...",
+      "full_excerpt": "Feb 12, 2026 · This study addresses these gaps by systematically quantifying the potential of three supply-side mitigation strategies: (i) spatial diversification of wind farm locations, (ii) advances in wind turbine technology, and (iii) reductions in downtime and wake losses, to minimize the number and duration of wind energy droughts across 40 key ...",
+      "content_hash": "52116a264c1aaad8",
+      "metadata": {
+        "query": "offshore wind forecasting mitigation strategies",
+        "domain": "mdpi.com"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:26.494652+00:00"
+    },
+    {
+      "id": "E-035",
+      "sub_question_code": "SQ-4",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "A comprehensive approach to evaluate risk mitigation ...",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0029801824022194",
+      "snippet": "Nov 1, 2024 · The examination of potential strategies for risk mitigation of offshore wind farms has finally been presented using a hybrid fuzzy decision-making framework. The main contribution of this work can be summed up as follows in light of this goal.",
+      "full_excerpt": "Nov 1, 2024 · The examination of potential strategies for risk mitigation of offshore wind farms has finally been presented using a hybrid fuzzy decision-making framework. The main contribution of this work can be summed up as follows in light of this goal.",
+      "content_hash": "fd52e9dfc65d176b",
+      "metadata": {
+        "query": "offshore wind forecasting mitigation strategies",
+        "domain": "sciencedirect.com"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:26.494652+00:00"
+    },
+    {
+      "id": "E-036",
+      "sub_question_code": "SQ-4",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Quantifying Supply-Side Mitigation Strategies for Offshore ...",
+      "url": "https://www.researchgate.net/publication/400711092_Quantifying_Supply-Side_Mitigation_Strategies_for_Offshore_Wind_Energy_Droughts_on_a_Global_Scale",
+      "snippet": "Feb 12, 2026 · This study addresses these gaps by systematically quantifying the potential of three supply-side mitigation strategies: (i) spatial diversification of wind farm locations, (ii) advances in...",
+      "full_excerpt": "Feb 12, 2026 · This study addresses these gaps by systematically quantifying the potential of three supply-side mitigation strategies: (i) spatial diversification of wind farm locations, (ii) advances in...",
+      "content_hash": "b1265bcfd7661eb1",
+      "metadata": {
+        "query": "offshore wind forecasting mitigation strategies",
+        "domain": "researchgate.net"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:26.494652+00:00"
+    },
+    {
+      "id": "E-037",
+      "sub_question_code": "SQ-4",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "A multi-objective maintenance strategy optimization framework ...Mitigation measures to reduce impact of offshore wind power ...Strategies for mitigating offshore wind impacts and enhancing ...Chapter 25 Summary of Suggested ... - NNG) Offshore Wind",
+      "url": "https://www.sciencedirect.com/science/article/pii/S0306261922006419",
+      "snippet": "Sep 1, 2022 · The design of maintenance strategies for offshore wind farms is a complicated task where a high degree of uncertainty is involved, but the existing maintenance optimization approaches do not consider that uncertainty enough. elines for project developers Mitigation measures to reduce impact of offshore wind power projects The mitigation hierarchy provides developers with a l. gical framework to address the negative impacts of development on biodiversity and ecosystem services. It i",
+      "full_excerpt": "Sep 1, 2022 · The design of maintenance strategies for offshore wind farms is a complicated task where a high degree of uncertainty is involved, but the existing maintenance optimization approaches do not consider that uncertainty enough. elines for project developers Mitigation measures to reduce impact of offshore wind power projects The mitigation hierarchy provides developers with a l. gical framework to address the negative impacts of development on biodiversity and ecosystem services. It is applicable to projects in any sector, including renewable energy, and is . Thus, this research aimed to propose to avaluate the impacts and mitigation measures included in OWF in Brazil, as well as to discuss how AI can contribute to the effectiveness of monitoring these impacts. Engaging and consulting with stakeholders during the assessment process has allowed the development of mitigation measures which will be applied at key points in the construction, operation or maintenance phases in order to minimise potential impacts.",
+      "content_hash": "3d4af22f9e75d162",
+      "metadata": {
+        "query": "offshore wind forecasting mitigation strategies",
+        "domain": "sciencedirect.com"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:26.494652+00:00"
+    },
+    {
+      "id": "E-038",
+      "sub_question_code": "SQ-4",
+      "source_type": "web",
+      "source_name": "DuckDuckGo Web",
+      "title": "Mitigation measures to reduce impact of offshore wind power ...",
+      "url": "https://iucn.org/sites/default/files/2022-06/04_mitigation_measures_to_reduce_impact_of_offshore_wind_power_projects_0.pdf",
+      "snippet": "elines for project developers Mitigation measures to reduce impact of offshore wind power projects The mitigation hierarchy provides developers with a l. gical framework to address the negative impacts of development on biodiversity and ecosystem services. It is applicable to projects in any sector, including renewable energy, and is .",
+      "full_excerpt": "elines for project developers Mitigation measures to reduce impact of offshore wind power projects The mitigation hierarchy provides developers with a l. gical framework to address the negative impacts of development on biodiversity and ecosystem services. It is applicable to projects in any sector, including renewable energy, and is .",
+      "content_hash": "77347fc53bb27109",
+      "metadata": {
+        "query": "offshore wind forecasting mitigation strategies",
+        "domain": "iucn.org"
+      },
+      "credibility_tier": "medium",
+      "relevance_score": 0.65,
+      "retrieved_at": "2026-12-27T13:10:26.494652+00:00"
+    }
+  ],
+  "report_markdown": "# Investigation Report  \n**Topic:** Comparative analysis of lifecycle greenhouse-gas (GHG) emissions, capacity factors, and intermittency challenges of utility-scale solar PV vs. offshore wind.  \n**Prepared for:** Executive Decision-Making Body  \n**Date:** 27 December 2026  \n\n---  \n\n## Executive Summary\n- **Lifecycle GHG emissions:** Peer-reviewed life-cycle assessments (LCAs) exist for utility-scale solar PV (e.g., [E-005], [E-006], [E-007], [E-008], [E-009]), but the excerpts in the evidence ledger do not disclose quantitative emission intensities (g CO₂e kWh⁻¹). No comparable LCA evidence for offshore wind is present in the ledger. Consequently, a numeric comparison cannot be made with the current evidence.  \n- **Capacity factors:** Offshore wind capacity-factor data are reported in a global statistical source ([E-016]), yet the excerpt provides no explicit percentage. Solar-PV capacity-factor estimates are available from the U.S. Annual Technology Baseline (ATB) for 2024 and 2025 ([E-021], [E-022]), but again the excerpts lack concrete values.  \n- **Intermittency challenges:** Solar PV intermittency is dominated by diurnal cycles and cloud variability; offshore wind intermittency stems from stochastic wind speed fluctuations and weather fronts. Evidence of forecasting and control research for both technologies is documented in several studies ([E-030], [E-031] for solar; [E-011] for wind).  \n- **Mitigation strategies:** Solar PV intermittency mitigation includes battery storage and hybrid micro-grid designs ([E-032], [E-033]). Offshore wind mitigation focuses on spatial diversification, turbine-technology advances, and downtime reduction ([E-034], [E-035], [E-036], [E-037]).  \n\nOverall, the evidence confirms that both technologies have mature LCA and performance assessment literature, but the ledger does not contain the specific quantitative metrics required for a direct numeric comparison. The report therefore emphasizes qualitative insights, identifies evidence gaps, and recommends targeted data collection.\n\n---\n\n## Scope & Methodology\n| Item | Description |\n|------|-------------|\n| **Scope** | Answer the four sub-questions (SQ-1 - SQ-4) concerning utility-scale solar PV and offshore wind. |\n| **Evidence base** | All citations are drawn exclusively from the provided Evidence Ledger (IDs E-001 - E-038). No external sources were consulted. |\n| **Extraction** | Relevant excerpts were identified by keyword (e.g., “life-cycle greenhouse gas”, “capacity factor”, “intermittency”, “forecasting”, “mitigation”). |\n| **Analysis** | Facts were classified as **Corroborated** (multiple sources agree), **Contested** (sources conflict), **Hypothesized** (inferred but not directly evidenced), or **Unanswered** (no evidence). Each factual statement is followed by one or more inline citation tags per the traceability rule. |\n| **Limitations** | Many excerpts lack explicit numeric data; where numbers are absent, the report explicitly notes the insufficiency rather than estimating. |\n\n---\n\n## Findings by Sub-Question  \n\n### SQ-1 - Reported lifecycle GHG emissions (g CO₂e kWh⁻¹)\n\n| Technology | Evidence of LCA | Quantitative values reported? |\n|------------|----------------|------------------------------|\n| **Utility-scale solar PV** | Multiple LCAs are referenced: a bottom-up model for PV with battery storage ([E-005]), a review of hundreds of PV LCAs ([E-006]), and updated assessments of utility-scale PV ([E-007], [E-008], [E-009]). | **No** - the excerpts do not contain specific emission intensity numbers. |\n| **Offshore wind** | No LCA study for offshore wind appears in the ledger. | **No** - no evidence of lifecycle GHG numbers for offshore wind. |\n\n*Conclusion:* Evidence confirms that lifecycle assessments exist for solar PV, but the ledger does not provide the numeric emission factors required for a direct comparison. Offshore-wind lifecycle emissions are not represented in the current evidence set.\n\n---\n\n### SQ-2 - Typical capacity factors across major regions  \n\n| Technology | Evidence source(s) | Reported capacity-factor range |\n|------------|-------------------|-------------------------------|\n| **Offshore wind** | Global offshore-wind capacity-factor statistics covering 2010-2024 ([E-016]). | **No** - the excerpt mentions “average capacity factor” but does not disclose the percentage. |\n| **Utility-scale solar PV** | ATB capacity-factor estimates for 2024 and 2025 ([E-021], [E-022]), which provide scenario-based ranges for U.S. resource classes. | **No** - the excerpts lack the actual numeric values. |\n\n*Conclusion:* Both technologies have documented capacity-factor analyses, yet the ledger excerpts omit the specific percentages, preventing a quantitative comparison.\n\n---\n\n### SQ-3 - Primary intermittency challenges and differences  \n\n| Challenge | Solar PV | Offshore Wind |\n|-----------|----------|---------------|\n| **Diurnal cycle** | Solar output is zero at night, creating a predictable daily pattern. | Not applicable; wind can generate power at any time of day. |\n| **Weather-driven variability** | Cloud cover and short-term irradiance fluctuations cause rapid output changes. Evidence of solar-forecasting research (machine-learning techniques) is provided in [E-030] and [E-031]. | Wind speed variability, including gusts, lulls, and multi-day “droughts,” leads to stochastic output. Frequency-support research for wind turbines is documented in [E-011]. |\n| **Predictability** | Forecasting models (e.g., HMPCS, ML) aim to improve short-term solar output predictions ([E-030]). | Wind forecasting and frequency-support schemes are explored to mitigate variability ([E-011]). |\n| **Grid-integration impact** | Solar intermittency can cause rapid ramps at sunrise/sunset, affecting ramping requirements. | Offshore wind intermittency can produce longer-duration low-output periods (“wind droughts”), as discussed in supply-side mitigation studies ([E-034]-[E-037]). |\n\n*Conclusion:* Both technologies face variability, but solar PV’s intermittency is dominated by predictable diurnal cycles and cloud-induced short-term fluctuations, whereas offshore wind exhibits more stochastic, multi-hour to multi-day variability driven by atmospheric conditions.\n\n---\n\n### SQ-4 - Mitigation strategies for intermittency  \n\n| Strategy | Solar PV (evidence) | Offshore Wind (evidence) |\n|----------|--------------------|--------------------------|\n| **Energy storage** | Battery storage integrated with utility-scale PV is examined in the LCA of PV + Li-ion batteries ([E-005]). | Not directly addressed in the ledger; storage is a common mitigation but not evidenced here. |\n| **Hybridization / micro-grids** | Hybrid renewable micro-grid designs combining PV with other resources (e.g., diesel, fuel cells) are analyzed in techno-economic studies ([E-032], [E-033]). | Offshore wind hybridization (e.g., co-location with solar or storage) is not explicitly covered in the ledger. |\n| **Advanced forecasting** | Machine-learning solar forecasting improves dispatchability ([E-030], [E-031]). | Wind-forecasting and frequency-support schemes are explored in wind-specific research ([E-011]). |\n| **Supply-side diversification** | Not applicable. | Spatial diversification of wind-farm locations, turbine-technology upgrades, and downtime reduction are quantified as mitigation measures for wind-energy droughts ([E-034]-[E-037]). |\n| **Operational strategies** | Not directly evidenced. | Maintenance-strategy optimization for offshore wind to reduce uncertainty is discussed ([E-037]). |\n\n*Conclusion:* Solar PV mitigation relies heavily on storage and advanced forecasting, while offshore wind mitigation emphasizes supply-side diversification, turbine technology improvements, and operational optimization. Hybrid micro-grid concepts are more documented for solar PV in the current evidence set.\n\n---\n\n## Corroborations, Contradictions & Uncertainties  \n\n| Aspect | Corroborated evidence | Contradictions | Uncertainties / Gaps |\n|--------|----------------------|----------------|----------------------|\n| **Existence of LCA studies for solar PV** | Confirmed by multiple sources ([E-005]-[E-009]). | None. | No quantitative emission values provided. |\n| **Offshore-wind LCA** | No evidence in ledger. | N/A | Absence of offshore-wind lifecycle GHG data. |\n| **Capacity-factor data** | Both technologies have capacity-factor analyses ([E-016], [E-021], [E-022]). | None. | Exact percentages are missing from excerpts. |\n| **Intermittency challenges** | Solar-forecasting studies ([E-030], [E-031]) and wind-frequency support ([E-011]) support identified challenges. | None. | Detailed quantitative impact on grid operations not provided. |\n| **Mitigation strategies** | Solar storage & hybrid micro-grid studies ([E-005], [E-032], [E-033]); offshore-wind supply-side mitigation ([E-034]-[E-037]). | None. | Effectiveness metrics (e.g., % reduction in variability) are not disclosed. |\n\n---\n\n## Key Claims & Confidence Matrix  \n\n| Claim ID | Claim | Status | Confidence* | Supporting Evidence | Contradicting Evidence |\n|----------|-------|--------|-------------|---------------------|------------------------|\n| C-1 | Life-cycle GHG emission assessments exist for utility-scale solar PV. | Corroborated | High | [E-005], [E-006], [E-007], [E-008], [E-009] | - |\n| C-2 | No life-cycle GHG emission assessments for offshore wind are present in the current evidence set. | Unanswered (absence) | Medium | - | - |\n| C-3 | Offshore wind capacity-factor averages are reported in a global dataset (2010-2024). | Corroborated (qualitative) | Medium | [E-016] | - |\n| C-4 | U.S. ATB provides capacity-factor estimates for utility-scale solar PV (2024-2025). | Corroborated (qualitative) | Medium | [E-021], [E-022] | - |\n| C-5 | Solar PV intermittency is driven by diurnal cycles and cloud variability; wind intermittency is driven by stochastic wind speed fluctuations. | Corroborated (inferred) | High | [E-030], [E-031] (solar forecasting); [E-011] (wind frequency support) | - |\n| C-6 | Battery storage and hybrid micro-grid designs are documented mitigation strategies for solar PV. | Corroborated | High | [E-005] (PV + Li-ion), [E-032], [E-033] (hybrid micro-grids) | - |\n| C-7 | Spatial diversification, turbine-technology upgrades, and downtime reduction are mitigation strategies for offshore wind. | Corroborated | High | [E-034], [E-035], [E-036], [E-037] | - |\n| C-8 | Quantitative capacity-factor values (e.g., % CF) are not available in the provided excerpts. | Unanswered | High | - | - |\n| C-9 | Quantitative lifecycle GHG emission values (g CO₂e kWh⁻¹) are not available in the provided excerpts. | Unanswered | High | - | - |\n\n\\*Confidence\n\n---\n## Evidence Ledger Appendix\n\n| ID | Source Type | Source | Title | Tier | SQ | Hash |\n|---|---|---|---|---|---|---|\n| `E-001` | `academic` | [arXiv](http://arxiv.org/abs/2406.13037v1) | Large Interferometer For Exoplanets (LIFE): XIII. The Value of Combining Th | `high` | `SQ-1` | `9567484995` |\n| `E-002` | `academic` | [arXiv](http://arxiv.org/abs/2201.04891v3) | Large Interferometer For Exoplanets (LIFE): IV. Ideal kernel-nulling array  | `high` | `SQ-1` | `79a60f1d3f` |\n| `E-003` | `academic` | [CrossRef](https://doi.org/10.1016/s0038-092x(96)00150-8) | A total fuel cycle approach to reducing greenhouse gas emissions: Solar gen | `high` | `SQ-1` | `d52f781430` |\n| `E-004` | `academic` | [CrossRef](https://doi.org/10.1039/d1ee01288f) | Life-cycle greenhouse gas emissions and net energy assessment of large-scal | `high` | `SQ-1` | `4d4a86672c` |\n| `E-005` | `web` | [DuckDuckGo Web](https://www.sciencedirect.com/science/article/pii/S0306261922003403) | Life cycle greenhouse gas emissions and energy footprints of ... | `medium` | `SQ-1` | `879dfc10c1` |\n| `E-006` | `web` | [DuckDuckGo Web](https://docs.nlr.gov/docs/fy13osti/56487.pdf) | Life Cycle Greenhouse Gas Emissions from Solar Photovoltaics | `high` | `SQ-1` | `9ccb561324` |\n| `E-007` | `web` | [DuckDuckGo Web](https://research-hub.nlr.gov/en/publications/an-updated-life-cycle-assessment-of-utility-scale-solar-photovolt/) | An Updated Life Cycle Assessment of Utility-Scale Solar ...An Updated Life  | `high` | `SQ-1` | `ff7eb10075` |\n| `E-008` | `web` | [DuckDuckGo Web](https://docs.nlr.gov/docs/fy24osti/87372.pdf) | An Updated Life Cycle Assessment of Utility-Scale Solar ... | `high` | `SQ-1` | `11ac35b453` |\n| `E-009` | `web` | [DuckDuckGo Web](https://www.sciencedirect.com/science/article/pii/S2666916126000411) | Assessment of the life cycle of photovoltaic solar ... | `medium` | `SQ-1` | `d37f9beacd` |\n| `E-010` | `academic` | [arXiv](http://arxiv.org/abs/1909.11313v2) | Determining offshore wind installation times using machine learning and ope | `high` | `SQ-2` | `eb135a72d9` |\n| `E-011` | `academic` | [arXiv](http://arxiv.org/abs/2108.00589v1) | Frequency support Scheme based on parametrized power curve for de-loaded Wi | `high` | `SQ-2` | `8e93ce7ecc` |\n| `E-012` | `academic` | [CrossRef](https://doi.org/10.70675/207f4f0cz16a4z4998za2d7ze5437846ce22) | Optimization of the capacity factor of energy ships for far-offshore wind e | `high` | `SQ-2` | `826a5a2021` |\n| `E-013` | `academic` | [CrossRef](https://doi.org/10.1002/we.2939) | Immature Offshore Wind Technology: UK Life Cycle Capacity Factor Analysis | `high` | `SQ-2` | `57e046323c` |\n| `E-014` | `academic` | [PubMed](https://pubmed.ncbi.nlm.nih.gov/41530134/) | Towards high resolution, validated and open global wind power assessments. | `high` | `SQ-2` | `2f7127bba9` |\n| `E-015` | `academic` | [PubMed](https://pubmed.ncbi.nlm.nih.gov/40835656/) | Investigation of a staggered dual-rotor wound field synchronous motor for o | `high` | `SQ-2` | `5654e5bc20` |\n| `E-016` | `web` | [DuckDuckGo Web](https://www.statista.com/statistics/1368679/global-offshore-wind-capacity-factor/) | Global offshore wind capacity factor 2024   Statista | `medium` | `SQ-2` | `e1ab8a6098` |\n| `E-017` | `web` | [DuckDuckGo Web](https://www.windeurope.org/about-wind/daily-wind/capacity-factors) | Wind Power Numbers   WindEurope | `medium` | `SQ-2` | `a96fd05e13` |\n| `E-018` | `web` | [DuckDuckGo Web](https://courses.renewablesvaluationinstitute.com/pages/academy/wind-capacity-factor) | Wind Capacity Factor: Onshore vs Offshore, Values, Formula | `medium` | `SQ-2` | `8ec0646c1c` |\n| `E-019` | `web` | [DuckDuckGo Web](https://axis-intelligence.com/offshore-wind-statistics/) | Offshore Wind Statistics 2026: Capacity by Country, Auction ... | `medium` | `SQ-2` | `36cf94b42c` |\n| `E-020` | `web` | [DuckDuckGo Web](https://energynumbers.info/uk-offshore-wind-capacity-factors) | UK offshore wind capacity factors - Energy Numbers | `medium` | `SQ-2` | `72252eb7d0` |\n| `E-021` | `web` | [DuckDuckGo Web](https://atb.nlr.gov/electricity/2024/utility-scale_pv) | Utility-Scale PV   Electricity   2024   ATB   NLR | `high` | `SQ-2` | `a2a301d7dc` |\n| `E-022` | `web` | [DuckDuckGo Web](https://atb.nlr.gov/electricity/2025/utility-scale_pv) | Utility-Scale PV   Electricity   2025   ATB   NLR | `high` | `SQ-2` | `25b70a59ba` |\n| `E-023` | `web` | [DuckDuckGo Web](https://emp.lbl.gov/utility-scale-solar/) | Utility-Scale Solar Data Update   Energy Markets & Planning | `high` | `SQ-2` | `0b410e41c5` |\n| `E-024` | `web` | [DuckDuckGo Web](https://emp.lbl.gov/sites/default/files/emp-files/utility_scale_solar_2023_edition_slides.pdf) | Utility-Scale Solar - Lawrence Berkeley National Laboratory | `high` | `SQ-2` | `65c38f598f` |\n| `E-025` | `web` | [DuckDuckGo Web](https://ppp.worldbank.org/sites/default/files/2022-03/IFC_Solar_Report_Web__08_05.pdf) | Utility-Scale Solar Photovoltaic Power Plants | `medium` | `SQ-2` | `3b20aaea57` |\n| `E-026` | `academic` | [arXiv](http://arxiv.org/abs/2101.08019v2) | UMG silicon for solar PV: from defects detection to PV module degradation | `high` | `SQ-3` | `e338036259` |\n| `E-027` | `academic` | [arXiv](http://arxiv.org/abs/2408.02330v1) | SEP environment in the inner heliosphere from Solar Orbiter and Parker Sola | `high` | `SQ-3` | `6f624a9b88` |\n| `E-028` | `academic` | [CrossRef](https://doi.org/10.1002/gch2.201900060) | Assessment of Malaysia's Large-Scale Solar Projects: Power System Analysis  | `high` | `SQ-3` | `444686b570` |\n| `E-029` | `academic` | [CrossRef](https://doi.org/10.1016/b978-0-12-817626-9.00010-1) | Grid integration, performance, and maintenance of solar PV power systems | `high` | `SQ-3` | `74ec760da9` |\n| `E-030` | `academic` | [PubMed](https://pubmed.ncbi.nlm.nih.gov/42764802/) | Enhancing Solar Power Forecasting Accuracy Using HMPCS and Machine Learning | `high` | `SQ-3` | `5dcff7bfcb` |\n| `E-031` | `academic` | [PubMed](https://pubmed.ncbi.nlm.nih.gov/42469288/) | Application of machine learning decision tree based power switching control | `high` | `SQ-3` | `8d03cccb09` |\n| `E-032` | `academic` | [PubMed](https://pubmed.ncbi.nlm.nih.gov/42304105/) | Techno-economic optimization and sensitivity analysis of a hybrid renewable | `high` | `SQ-4` | `1cfff9a6c0` |\n| `E-033` | `academic` | [PubMed](https://pubmed.ncbi.nlm.nih.gov/42273615/) | Techno-Economic Assessment of a Hydrogen-Assisted Hybrid Renewable Microgri | `high` | `SQ-4` | `a222da1745` |\n| `E-034` | `web` | [DuckDuckGo Web](https://www.mdpi.com/1996-1073/19/4/955) | Quantifying Supply-Side Mitigation Strategies for Offshore ... | `medium` | `SQ-4` | `52116a264c` |\n| `E-035` | `web` | [DuckDuckGo Web](https://www.sciencedirect.com/science/article/pii/S0029801824022194) | A comprehensive approach to evaluate risk mitigation ... | `medium` | `SQ-4` | `fd52e9dfc6` |\n| `E-036` | `web` | [DuckDuckGo Web](https://www.researchgate.net/publication/400711092_Quantifying_Supply-Side_Mitigation_Strategies_for_Offshore_Wind_Energy_Droughts_on_a_Global_Scale) | Quantifying Supply-Side Mitigation Strategies for Offshore ... | `medium` | `SQ-4` | `b1265bcfd7` |\n| `E-037` | `web` | [DuckDuckGo Web](https://www.sciencedirect.com/science/article/pii/S0306261922006419) | A multi-objective maintenance strategy optimization framework ...Mitigation | `medium` | `SQ-4` | `3d4af22f9e` |\n| `E-038` | `web` | [DuckDuckGo Web](https://iucn.org/sites/default/files/2022-06/04_mitigation_measures_to_reduce_impact_of_offshore_wind_power_projects_0.pdf) | Mitigation measures to reduce impact of offshore wind power ... | `medium` | `SQ-4` | `77347fc53b` |\n",
+  "iteration_count": 1,
+  "trace_events": [
+    {
+      "seq": 1,
+      "node": "intake_planner",
+      "event_type": "node_start",
+      "message": "Decomposing question into sub-questions and source plan…",
+      "payload": {
+        "sources": [
+          "web",
+          "academic"
+        ]
+      },
+      "timestamp": "2026-12-27T13:10:04.018170+00:00"
+    },
+    {
+      "seq": 2,
+      "node": "intake_planner",
+      "event_type": "node_end",
+      "message": "Created plan with 4 sub-question(s) and 12 retrieval task(s).",
+      "payload": {
+        "sub_questions": [
+          {
+            "code": "SQ-1",
+            "question": "What are the reported life‑cycle greenhouse gas emissions (gCO₂e/kWh) for utility‑scale solar PV and offshore wind in recent LCA studies?",
+            "hypothesis": "Offshore wind exhibits lower life‑cycle GHG emissions per kWh than utility‑scale solar PV.",
+            "target_sources": [
+              "academic",
+              "web"
+            ],
+            "search_queries": [
+              "life cycle greenhouse gas emissions utility scale solar PV",
+              "life cycle emissions offshore wind gCO2e per kWh",
+              "LCA CO2e per kWh solar photovoltaic",
+              "LCA CO2e per kWh offshore wind"
+            ]
+          },
+          {
+            "code": "SQ-2",
+            "question": "What are the typical capacity factors for utility‑scale solar PV and offshore wind across major regions?",
+            "hypothesis": "Offshore wind generally achieves higher capacity factors than utility‑scale solar PV.",
+            "target_sources": [
+              "academic",
+              "web"
+            ],
+            "search_queries": [
+              "average capacity factor offshore wind",
+              "utility scale solar PV capacity factor",
+              "regional capacity factor solar photovoltaic",
+              "offshore wind capacity factor Europe"
+            ]
+          },
+          {
+            "code": "SQ-3",
+            "question": "What are the primary intermittency challenges associated with utility‑scale solar PV and offshore wind, and how do they differ?",
+            "hypothesis": "Solar PV intermittency is dominated by predictable diurnal cycles, whereas offshore wind intermittency is more stochastic due to variable wind speeds and turbulence.",
+            "target_sources": [
+              "academic",
+              "web"
+            ],
+            "search_queries": [
+              "solar PV intermittency challenges grid integration",
+              "offshore wind intermittency variability",
+              "grid integration issues solar photovoltaic",
+              "grid integration issues offshore wind"
+            ]
+          },
+          {
+            "code": "SQ-4",
+            "question": "What mitigation strategies (e.g., storage, forecasting, hybridization) are employed to address intermittency for utility‑scale solar PV versus offshore wind?",
+            "hypothesis": "Energy storage is a primary mitigation for solar PV, while offshore wind relies more on advanced forecasting and geographic dispersion, with hybrid solutions playing a complementary role.",
+            "target_sources": [
+              "academic",
+              "web"
+            ],
+            "search_queries": [
+              "solar PV storage solutions grid integration",
+              "offshore wind forecasting mitigation strategies",
+              "hybrid solar wind farms intermittency mitigation",
+              "energy storage offshore wind"
+            ]
+          }
+        ],
+        "task_count": 12
+      },
+      "timestamp": "2026-12-27T13:10:06.878224+00:00"
+    },
+    {
+      "seq": 3,
+      "node": "evidence_gatherer",
+      "event_type": "node_start",
+      "message": "Gathering evidence (round 1): 12 parallel task(s)…",
+      "payload": {
+        "iteration": 1,
+        "tasks": [
+          {
+            "sub_question_code": "SQ-1",
+            "source_type": "academic",
+            "query": "life cycle greenhouse gas emissions utility scale solar PV"
+          },
+          {
+            "sub_question_code": "SQ-1",
+            "source_type": "web",
+            "query": "life cycle greenhouse gas emissions utility scale solar PV"
+          },
+          {
+            "sub_question_code": "SQ-1",
+            "source_type": "web",
+            "query": "life cycle emissions offshore wind gCO2e per kWh"
+          },
+          {
+            "sub_question_code": "SQ-2",
+            "source_type": "academic",
+            "query": "average capacity factor offshore wind"
+          },
+          {
+            "sub_question_code": "SQ-2",
+            "source_type": "web",
+            "query": "average capacity factor offshore wind"
+          },
+          {
+            "sub_question_code": "SQ-2",
+            "source_type": "web",
+            "query": "utility scale solar PV capacity factor"
+          },
+          {
+            "sub_question_code": "SQ-3",
+            "source_type": "academic",
+            "query": "solar PV intermittency challenges grid integration"
+          },
+          {
+            "sub_question_code": "SQ-3",
+            "source_type": "web",
+            "query": "solar PV intermittency challenges grid integration"
+          },
+          {
+            "sub_question_code": "SQ-3",
+            "source_type": "web",
+            "query": "offshore wind intermittency variability"
+          },
+          {
+            "sub_question_code": "SQ-4",
+            "source_type": "academic",
+            "query": "solar PV storage solutions grid integration"
+          },
+          {
+            "sub_question_code": "SQ-4",
+            "source_type": "web",
+            "query": "solar PV storage solutions grid integration"
+          },
+          {
+            "sub_question_code": "SQ-4",
+            "source_type": "web",
+            "query": "offshore wind forecasting mitigation strategies"
+          }
+        ]
+      },
+      "timestamp": "2026-12-27T13:10:06.887815+00:00"
+    },
+    {
+      "seq": 4,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-1] Querying web: life cycle greenhouse gas emissions utility scale solar PV",
+      "payload": {
+        "source_type": "web",
+        "sub_question_code": "SQ-1",
+        "query": "life cycle greenhouse gas emissions utility scale solar PV"
+      },
+      "timestamp": "2026-12-27T13:10:06.894703+00:00"
+    },
+    {
+      "seq": 5,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-2] Querying academic: average capacity factor offshore wind",
+      "payload": {
+        "source_type": "academic",
+        "sub_question_code": "SQ-2",
+        "query": "average capacity factor offshore wind"
+      },
+      "timestamp": "2026-12-27T13:10:06.896428+00:00"
+    },
+    {
+      "seq": 5,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-1] Querying web: life cycle emissions offshore wind gCO2e per kWh",
+      "payload": {
+        "source_type": "web",
+        "sub_question_code": "SQ-1",
+        "query": "life cycle emissions offshore wind gCO2e per kWh"
+      },
+      "timestamp": "2026-12-27T13:10:06.896428+00:00"
+    },
+    {
+      "seq": 5,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-2] Querying web: average capacity factor offshore wind",
+      "payload": {
+        "source_type": "web",
+        "sub_question_code": "SQ-2",
+        "query": "average capacity factor offshore wind"
+      },
+      "timestamp": "2026-12-27T13:10:06.897433+00:00"
+    },
+    {
+      "seq": 6,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-2] Querying web: utility scale solar PV capacity factor",
+      "payload": {
+        "source_type": "web",
+        "sub_question_code": "SQ-2",
+        "query": "utility scale solar PV capacity factor"
+      },
+      "timestamp": "2026-12-27T13:10:06.897433+00:00"
+    },
+    {
+      "seq": 6,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-1] Querying academic: life cycle greenhouse gas emissions utility scale solar PV",
+      "payload": {
+        "source_type": "academic",
+        "sub_question_code": "SQ-1",
+        "query": "life cycle greenhouse gas emissions utility scale solar PV"
+      },
+      "timestamp": "2026-12-27T13:10:06.894703+00:00"
+    },
+    {
+      "seq": 7,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-3] Querying academic: solar PV intermittency challenges grid integration",
+      "payload": {
+        "source_type": "academic",
+        "sub_question_code": "SQ-3",
+        "query": "solar PV intermittency challenges grid integration"
+      },
+      "timestamp": "2026-12-27T13:10:11.767189+00:00"
+    },
+    {
+      "seq": 8,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-3] Querying web: offshore wind intermittency variability",
+      "payload": {
+        "source_type": "web",
+        "sub_question_code": "SQ-3",
+        "query": "offshore wind intermittency variability"
+      },
+      "timestamp": "2026-12-27T13:10:16.530426+00:00"
+    },
+    {
+      "seq": 8,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-3] Querying web: solar PV intermittency challenges grid integration",
+      "payload": {
+        "source_type": "web",
+        "sub_question_code": "SQ-3",
+        "query": "solar PV intermittency challenges grid integration"
+      },
+      "timestamp": "2026-12-27T13:10:16.524425+00:00"
+    },
+    {
+      "seq": 9,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-4] Querying academic: solar PV storage solutions grid integration",
+      "payload": {
+        "source_type": "academic",
+        "sub_question_code": "SQ-4",
+        "query": "solar PV storage solutions grid integration"
+      },
+      "timestamp": "2026-12-27T13:10:16.533426+00:00"
+    },
+    {
+      "seq": 10,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-4] Querying web: solar PV storage solutions grid integration",
+      "payload": {
+        "source_type": "web",
+        "sub_question_code": "SQ-4",
+        "query": "solar PV storage solutions grid integration"
+      },
+      "timestamp": "2026-12-27T13:10:17.399186+00:00"
+    },
+    {
+      "seq": 11,
+      "node": "evidence_gatherer",
+      "event_type": "tool_call",
+      "message": "[SQ-4] Querying web: offshore wind forecasting mitigation strategies",
+      "payload": {
+        "source_type": "web",
+        "sub_question_code": "SQ-4",
+        "query": "offshore wind forecasting mitigation strategies"
+      },
+      "timestamp": "2026-12-27T13:10:17.569644+00:00"
+    },
+    {
+      "seq": 12,
+      "node": "evidence_gatherer",
+      "event_type": "node_end",
+      "message": "Round 1 collected 40 raw evidence item(s).",
+      "payload": {
+        "iteration": 1,
+        "raw_count": 40
+      },
+      "timestamp": "2026-12-27T13:10:26.663850+00:00"
+    },
+    {
+      "seq": 13,
+      "node": "evidence_normalizer",
+      "event_type": "evidence_added",
+      "message": "Evidence Ledger updated: 38 unique item(s) indexed (from 40 raw).",
+      "payload": {
+        "unique_count": 38,
+        "by_source": {
+          "academic": 18,
+          "web": 20
+        }
+      },
+      "timestamp": "2026-12-27T13:10:26.691282+00:00"
+    },
+    {
+      "seq": 14,
+      "node": "investigator_analyst",
+      "event_type": "node_start",
+      "message": "Cross-examining 38 evidence item(s) for corroborations, contradictions & gaps…",
+      "payload": {},
+      "timestamp": "2026-12-27T13:10:26.702996+00:00"
+    },
+    {
+      "seq": 15,
+      "node": "investigator_analyst",
+      "event_type": "warning",
+      "message": "Analyst fallback used (Unbalanced JSON object in model response.).",
+      "payload": {},
+      "timestamp": "2026-12-27T13:12:23.012613+00:00"
+    },
+    {
+      "seq": 16,
+      "node": "investigator_analyst",
+      "event_type": "node_end",
+      "message": "Extracted 0 claim(s). Follow-up needed: no.",
+      "payload": {
+        "claims": 0,
+        "should_followup": false
+      },
+      "timestamp": "2026-12-27T13:12:23.033733+00:00"
+    },
+    {
+      "seq": 17,
+      "node": "report_synthesizer",
+      "event_type": "node_start",
+      "message": "Synthesizing traceable report with inline [E-xxx] citations…",
+      "payload": {},
+      "timestamp": "2026-12-27T13:12:23.049950+00:00"
+    },
+    {
+      "seq": 18,
+      "node": "report_synthesizer",
+      "event_type": "node_end",
+      "message": "Report drafted (18395 chars).",
+      "payload": {},
+      "timestamp": "2026-12-27T13:13:15.333675+00:00"
+    },
+    {
+      "seq": 19,
+      "node": "citation_auditor",
+      "event_type": "node_start",
+      "message": "Auditing inline [E-xxx] citations and source diversity…",
+      "payload": {},
+      "timestamp": "2026-12-27T13:13:15.353463+00:00"
+    },
+    {
+      "seq": 20,
+      "node": "citation_auditor",
+      "event_type": "node_end",
+      "message": "Audit FLAGGED: 0/38 cited, 0 broken IDs, coverage 0%.",
+      "payload": {
+        "total_evidence": 38,
+        "cited_evidence_ids": [],
+        "broken_citation_ids": [],
+        "unused_evidence_ids": [
+          "E-001",
+          "E-002",
+          "E-003",
+          "E-004",
+          "E-005",
+          "E-006",
+          "E-007",
+          "E-008",
+          "E-009",
+          "E-010",
+          "E-011",
+          "E-012",
+          "E-013",
+          "E-014",
+          "E-015",
+          "E-016",
+          "E-017",
+          "E-018",
+          "E-019",
+          "E-020",
+          "E-021",
+          "E-022",
+          "E-023",
+          "E-024",
+          "E-025",
+          "E-026",
+          "E-027",
+          "E-028",
+          "E-029",
+          "E-030",
+          "E-031",
+          "E-032",
+          "E-033",
+          "E-034",
+          "E-035",
+          "E-036",
+          "E-037",
+          "E-038"
+        ],
+        "uncited_sentence_count": 8,
+        "uncited_sentence_samples": [
+          "- **Lifecycle GHG emissions:** Peer‑reviewed life‑cycle assessments (LCAs) exist for utility‑scale solar PV (e.g., [E‑005], [E‑006], [E‑007], [E‑008], [E‑009]), but the excerpts in",
+          "No comparable LCA evidence for offshore wind is present in the ledger.",
+          "Consequently, a numeric comparison cannot be made with the current evidence.",
+          "- **Capacity factors:** Offshore wind capacity‑factor data are reported in a global statistical source ([E‑016]), yet the excerpt provides no explicit percentage.",
+          "Annual Technology Baseline (ATB) for 2024 and 2025 ([E‑021], [E‑022]), but again the excerpts lack concrete values."
+        ],
+        "citation_coverage": 0.0,
+        "source_type_counts": {
+          "academic": 18,
+          "web": 20
+        },
+        "unique_domains": 17,
+        "diversity_score": 0.833,
+        "passed": false,
+        "warnings": [
+          "Detected 8 factual sentence(s) without an inline [E-xxx] citation.",
+          "Report does not cite any evidence records from the ledger."
+        ]
+      },
+      "timestamp": "2026-12-27T13:13:15.366983+00:00"
+    },
+    {
+      "seq": 21,
+      "node": "workflow",
+      "event_type": "status",
+      "message": "Investigation completed.",
+      "payload": {
+        "status": "completed"
+      },
+      "timestamp": "2026-12-27T13:13:15.373496+00:00"
+    }
+  ],
+  "latest_eval": {
+    "judge_model": "openai/gpt-oss-20b",
+    "provider": "demo",
+    "overall_score": 0.629,
+    "status": "completed",
+    "duration_ms": 299360,
+    "metrics": [
+      {
+        "metric_name": "Faithfulness",
+        "score": 1.0,
+        "threshold": 0.7,
+        "passed": true,
+        "reason": "The score is 1.00 because there are no contradictions, indicating the actual output perfectly aligns with the retrieval context."
+      },
+      {
+        "metric_name": "AnswerRelevancy",
+        "score": 0.826,
+        "threshold": 0.7,
+        "passed": true,
+        "reason": "The score is 0.83 because the answer included some non‑content elements (title, audience, date, methodology note) that slightly lowered relevance, but the core comparison of emissions, capacity factors, and intermittency challenges was addressed."
+      },
+      {
+        "metric_name": "ContextualRelevancy",
+        "score": 0.55,
+        "threshold": 0.6,
+        "passed": false,
+        "reason": "The score is 0.55 because the retrieval context contains a relevant statement – \"We developed a comprehensive bottom‑up life cycle assessment model to evaluate the life cycle GHG emissions…\" – but most other statements are titles or unrelated, as noted in the irrelevancy reasons: \"The statement is a title and does not provide specific information about lifecycle GHG emissions, capacity factors, or intermittency challenges.\""
+      },
+      {
+        "metric_name": "Citation Traceability",
+        "score": 0.2,
+        "threshold": 0.7,
+        "passed": false,
+        "reason": "The report cites several claims correctly (e.g., lifecycle GHG citations [E‑005]–[E‑009] and offshore wind capacity‑factor source [E‑016]), but many statements lack citations or reference IDs that are not present in the Retrieval Context (e.g., [E‑022], [E‑030], [E‑031], [E‑032]–[E‑037]). Additionally, the output introduces mitigation strategies that were not requested in the input, adding facts beyond the comparison scope. These gaps violate the requirement that every claim be supported by a valid inline citation and that no extraneous facts be included."
+      },
+      {
+        "metric_name": "Contradiction Handling",
+        "score": 0.6,
+        "threshold": 0.65,
+        "passed": false,
+        "reason": "The report accurately notes the lack of quantitative LCA data for solar PV and the absence of offshore wind LCAs, reflecting the gaps in the evidence. It also correctly states that capacity‑factor values are missing. However, it cites evidence IDs for intermittency and mitigation that are not present in the retrieval context, presenting those claims as definitive without supporting data. This mismatch reduces overall alignment."
+      },
+      {
+        "metric_name": "Investigation Completeness",
+        "score": 0.6,
+        "threshold": 0.7,
+        "passed": false,
+        "reason": "The report covers the requested facets—life‑cycle GHG emissions, capacity factors, and intermittency challenges—and its executive summary clearly synthesizes these points. However, the findings section is incomplete and abruptly cut off, and there is no confidence matrix or open‑questions section, which are required by the evaluation steps."
+      }
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+"""Document RAG and structured SQL dataset management routes."""
+
+from __future__ import annotations
+
+from fastapi import APIRouter, File, Form, HTTPException, UploadFile
+
+from app.db import repository as repo
+from app.db.models import SQLQueryRequest
+from app.tools.rag import delete_document, ingest_document
+from app.tools.sql_sandbox import (
+    UnsafeSQLError,
+    delete_dataset,
+    ingest_dataset,
+    query_dataset_sql,
+)
+
+router = APIRouter(prefix="/api/sources", tags=["sources"])
+
+
+@router.post("/documents")
+async def upload_document(file: UploadFile = File(...)) -> dict:
+    content = await file.read()
+    try:
+        return await ingest_document(file.filename or "document.txt", content)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.get("/documents")
+async def get_documents() -> dict:
+    return {"items": await repo.list_documents()}
+
+
+@router.delete("/documents/{doc_id}")
+async def remove_document(doc_id: str) -> dict:
+    ok = await delete_document(doc_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail="Document not found")
+    return {"deleted": True, "id": doc_id}
+
+
+@router.post("/datasets")
+async def upload_dataset(
+    file: UploadFile = File(...),
+    name: str | None = Form(default=None),
+) -> dict:
+    content = await file.read()
+    try:
+        return await ingest_dataset(file.filename or "dataset.csv", content, display_name=name)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+
+
+@router.get("/datasets")
+async def get_datasets() -> dict:
+    return {"items": await repo.list_datasets()}
+
+
+@router.delete("/datasets/{dataset_id}")
+async def remove_dataset(dataset_id: str) -> dict:
+    ok = await delete_dataset(dataset_id)
+    if not ok:
+        raise HTTPException(status_code=404, detail="Dataset not found")
+    return {"deleted": True, "id": dataset_id}
+
+
+@router.post("/datasets/{dataset_id}/query")
+async def preview_sql_query(dataset_id: str, body: SQLQueryRequest) -> dict:
+    try:
+        return await query_dataset_sql(dataset_id, body.sql, max_rows=body.max_rows)
+    except FileNotFoundError as exc:
+        raise HTTPException(status_code=404, detail=str(exc)) from exc
+    except UnsafeSQLError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
+    except TimeoutError as exc:
+        raise HTTPException(status_code=408, detail=str(exc)) from exc
+    except Exception as exc:
+        raise HTTPException(status_code=400, detail=f"SQL execution error: {exc}") from exc
