@@ -12,8 +12,21 @@ SCHEMA_SQL = """
 PRAGMA journal_mode = WAL;
 PRAGMA foreign_keys = ON;
 
+CREATE TABLE IF NOT EXISTS sessions (
+    id TEXT PRIMARY KEY,
+    display_name TEXT NOT NULL,
+    token_hash TEXT NOT NULL UNIQUE,
+    pass_salt TEXT NOT NULL DEFAULT '',
+    pass_hash TEXT NOT NULL DEFAULT '',
+    created_at TEXT NOT NULL,
+    last_active_at TEXT NOT NULL,
+    expires_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS idx_sessions_expires ON sessions(expires_at);
+
 CREATE TABLE IF NOT EXISTS investigations (
     id TEXT PRIMARY KEY,
+    session_id TEXT DEFAULT NULL,
     question TEXT NOT NULL,
     status TEXT NOT NULL DEFAULT 'queued',
     config_json TEXT NOT NULL DEFAULT '{}',
@@ -90,6 +103,7 @@ CREATE INDEX IF NOT EXISTS idx_trace_inv_seq ON trace_events(investigation_id, s
 
 CREATE TABLE IF NOT EXISTS documents (
     id TEXT PRIMARY KEY,
+    session_id TEXT DEFAULT NULL,
     filename TEXT NOT NULL,
     file_type TEXT NOT NULL,
     size_bytes INTEGER NOT NULL,
@@ -119,6 +133,7 @@ CREATE VIRTUAL TABLE IF NOT EXISTS doc_chunks_fts USING fts5(
 
 CREATE TABLE IF NOT EXISTS datasets (
     id TEXT PRIMARY KEY,
+    session_id TEXT DEFAULT NULL,
     name TEXT NOT NULL,
     filename TEXT NOT NULL,
     db_path TEXT NOT NULL,
@@ -175,6 +190,21 @@ async def init_db(db_path: Path | None = None) -> None:
     target.parent.mkdir(parents=True, exist_ok=True)
     async with aiosqlite.connect(target) as db:
         await db.executescript(SCHEMA_SQL)
+        # Safe additive migrations for pre-existing local SQLite databases
+        for table in ("investigations", "documents", "datasets"):
+            cur = await db.execute(f"PRAGMA table_info({table})")
+            cols = {row[1] for row in await cur.fetchall()}
+            if "session_id" not in cols:
+                await db.execute(f"ALTER TABLE {table} ADD COLUMN session_id TEXT DEFAULT NULL")
+        await db.execute(
+            "CREATE INDEX IF NOT EXISTS idx_inv_session ON investigations(session_id)"
+        )
+        await db.execute(
+            "CREATE INDEX IF NOT EXISTS idx_docs_session ON documents(session_id)"
+        )
+        await db.execute(
+            "CREATE INDEX IF NOT EXISTS idx_ds_session ON datasets(session_id)"
+        )
         await db.commit()
 
 

@@ -29,6 +29,7 @@ async def seed_demo_if_empty() -> bool:
         question=bundle["question"],
         config=bundle.get("config") or {"demo": True, "enabled_sources": ["web", "academic"]},
         investigation_id=inv_id,
+        session_id="demo",
     )
 
     if bundle.get("plan"):

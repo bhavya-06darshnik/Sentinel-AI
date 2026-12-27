@@ -52,15 +52,23 @@ class InvestigationRunner:
         return task is not None and not task.done()
 
     def start(
-        self, inv_id: str, initial_state: dict[str, Any], byok: BYOKOverride | None = None
+        self,
+        inv_id: str,
+        initial_state: dict[str, Any],
+        byok: BYOKOverride | None = None,
+        session_id: str | None = None,
     ) -> None:
-        task = asyncio.create_task(self._run(inv_id, initial_state, byok=byok))
+        task = asyncio.create_task(self._run(inv_id, initial_state, byok=byok, session_id=session_id))
         self._tasks[inv_id] = task
 
     def resume(
-        self, inv_id: str, edited_plan: dict[str, Any], byok: BYOKOverride | None = None
+        self,
+        inv_id: str,
+        edited_plan: dict[str, Any],
+        byok: BYOKOverride | None = None,
+        session_id: str | None = None,
     ) -> None:
-        task = asyncio.create_task(self._run(inv_id, Command(resume=edited_plan), byok=byok))
+        task = asyncio.create_task(self._run(inv_id, Command(resume=edited_plan), byok=byok, session_id=session_id))
         self._tasks[inv_id] = task
 
     async def cancel(self, inv_id: str) -> bool:
@@ -73,7 +81,11 @@ class InvestigationRunner:
         return False
 
     async def _run(
-        self, inv_id: str, graph_input: Any, byok: BYOKOverride | None = None
+        self,
+        inv_id: str,
+        graph_input: Any,
+        byok: BYOKOverride | None = None,
+        session_id: str | None = None,
     ) -> None:
         token = set_byok_override(byok) if byok is not None else None
         settings = get_settings()
@@ -90,8 +102,9 @@ class InvestigationRunner:
         except Exception:
             pass
 
+        thread_id = f"{session_id}:{inv_id}" if session_id else inv_id
         config = {
-            "configurable": {"thread_id": inv_id},
+            "configurable": {"thread_id": thread_id},
             "callbacks": callbacks,
         }
         try:

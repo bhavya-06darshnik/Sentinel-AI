@@ -33,6 +33,7 @@ async def test_api_sources_and_export(temp_data_dir):
 
     transport = httpx.ASGITransport(app=app)
     async with httpx.AsyncClient(transport=transport, base_url="http://test") as client:
+        # Guest can see public/demo investigations & export them
         r_list = await client.get("/api/investigations")
         assert r_list.status_code == 200
         assert any(i["id"] == inv["id"] for i in r_list.json()["items"])
@@ -42,9 +43,21 @@ async def test_api_sources_and_export(temp_data_dir):
             assert r_exp.status_code == 200
             assert "E-001" in r_exp.text
 
-        # Upload CSV dataset and run safe SQL
+        # Uploading datasets requires an ephemeral private session
+        r_unauth = await client.post(
+            "/api/sources/datasets",
+            files={"file": ("sales.csv", b"region,amount\nNorth,100\n", "text/csv")},
+        )
+        assert r_unauth.status_code == 401
+
+        r_sess = await client.post("/api/session", json={"display_name": "tester"})
+        assert r_sess.status_code == 200
+        headers = {"X-Session-Token": r_sess.json()["token"]}
+
+        # Upload CSV dataset and run safe SQL inside session
         r_up = await client.post(
             "/api/sources/datasets",
+            headers=headers,
             files={"file": ("sales.csv", b"region,amount\nNorth,100\nSouth,250\n", "text/csv")},
         )
         assert r_up.status_code == 200
@@ -52,6 +65,7 @@ async def test_api_sources_and_export(temp_data_dir):
 
         r_q = await client.post(
             f"/api/sources/datasets/{ds_id}/query",
+            headers=headers,
             json={"sql": "SELECT SUM(amount) AS total FROM sales"},
         )
         assert r_q.status_code == 200
@@ -59,6 +73,7 @@ async def test_api_sources_and_export(temp_data_dir):
 
         r_bad = await client.post(
             f"/api/sources/datasets/{ds_id}/query",
+            headers=headers,
             json={"sql": "DROP TABLE sales"},
         )
         assert r_bad.status_code == 400

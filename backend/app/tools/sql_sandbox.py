@@ -116,7 +116,12 @@ def _inspect_sqlite_schema(db_path: Path) -> tuple[dict[str, list[dict[str, str]
         conn.close()
 
 
-async def ingest_dataset(filename: str, content: bytes, display_name: str | None = None) -> dict[str, Any]:
+async def ingest_dataset(
+    filename: str,
+    content: bytes,
+    display_name: str | None = None,
+    session_id: str | None = None,
+) -> dict[str, Any]:
     """Import a CSV into a new SQLite file or register an uploaded SQLite database read-only."""
     settings = get_settings()
     safe_name = sanitize_filename(filename)
@@ -191,11 +196,12 @@ async def ingest_dataset(filename: str, content: bytes, display_name: str | None
     try:
         await db.execute(
             """
-            INSERT INTO datasets (id, name, filename, db_path, tables_json, row_counts_json, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?)
+            INSERT INTO datasets (id, session_id, name, filename, db_path, tables_json, row_counts_json, created_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
                 dataset_id,
+                session_id,
                 name,
                 safe_name,
                 str(target_db),

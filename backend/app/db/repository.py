@@ -27,7 +27,10 @@ def _loads(raw: str | None, default: Any) -> Any:
 
 
 async def create_investigation(
-    question: str, config: dict[str, Any], investigation_id: str | None = None
+    question: str,
+    config: dict[str, Any],
+    investigation_id: str | None = None,
+    session_id: str | None = None,
 ) -> dict[str, Any]:
     inv_id = investigation_id or f"inv_{uuid.uuid4().hex[:12]}"
     now = utc_now_iso()
@@ -35,16 +38,17 @@ async def create_investigation(
     try:
         await db.execute(
             """
-            INSERT INTO investigations (id, question, status, config_json, created_at, updated_at)
-            VALUES (?, ?, 'queued', ?, ?, ?)
+            INSERT INTO investigations (id, session_id, question, status, config_json, created_at, updated_at)
+            VALUES (?, ?, ?, 'queued', ?, ?, ?)
             """,
-            (inv_id, question, json.dumps(config), now, now),
+            (inv_id, session_id, question, json.dumps(config), now, now),
         )
         await db.commit()
     finally:
         await db.close()
     return {
         "id": inv_id,
+        "session_id": session_id,
         "question": question,
         "status": "queued",
         "config": config,
@@ -273,26 +277,42 @@ async def get_trace_events(inv_id: str, after_seq: int = 0) -> list[dict[str, An
         await db.close()
 
 
-async def list_investigations(limit: int = 50) -> list[dict[str, Any]]:
+async def list_investigations(
+    limit: int = 50,
+    session_id: str | None = None,
+    include_demo: bool = True,
+) -> list[dict[str, Any]]:
     db = await connect_db()
     try:
+        if session_id is not None:
+            where = "WHERE (i.session_id = ? OR i.session_id = 'demo')" if include_demo else "WHERE i.session_id = ?"
+            params: tuple[Any, ...] = (session_id, limit)
+        elif include_demo:
+            where = "WHERE (i.session_id IS NULL OR i.session_id = 'demo')"
+            params = (limit,)
+        else:
+            where = ""
+            params = (limit,)
         cur = await db.execute(
-            """
+            f"""
             SELECT i.*,
                 (SELECT COUNT(*) FROM evidence e WHERE e.investigation_id = i.id) AS evidence_count,
                 (SELECT COUNT(*) FROM claims c WHERE c.investigation_id = i.id) AS claim_count,
                 (SELECT overall_score FROM eval_runs er WHERE er.investigation_id = i.id
                     ORDER BY er.created_at DESC LIMIT 1) AS latest_eval_score
             FROM investigations i
-            ORDER BY i.created_at DESC
+            {where}
+            ORDER BY (CASE WHEN i.session_id = 'demo' THEN 1 ELSE 0 END) ASC, i.created_at DESC
             LIMIT ?
             """,
-            (limit,),
+            params,
         )
         rows = await cur.fetchall()
         return [
             {
                 "id": r["id"],
+                "session_id": r["session_id"],
+                "is_demo": r["session_id"] == "demo",
                 "question": r["question"],
                 "status": r["status"],
                 "config": _loads(r["config_json"], {}),
@@ -433,6 +453,8 @@ async def get_investigation_detail(inv_id: str) -> dict[str, Any] | None:
 
         return {
             "id": row["id"],
+            "session_id": row["session_id"],
+            "is_demo": row["session_id"] == "demo",
             "question": row["question"],
             "status": row["status"],
             "config": _loads(row["config_json"], {}),
@@ -470,10 +492,16 @@ async def delete_investigation(inv_id: str) -> bool:
 # ---------------------------------------------------------------------------
 
 
-async def list_documents() -> list[dict[str, Any]]:
+async def list_documents(session_id: str | None = None) -> list[dict[str, Any]]:
     db = await connect_db()
     try:
-        cur = await db.execute("SELECT * FROM documents ORDER BY created_at DESC")
+        if session_id is not None:
+            cur = await db.execute(
+                "SELECT * FROM documents WHERE session_id = ? ORDER BY created_at DESC",
+                (session_id,),
+            )
+        else:
+            cur = await db.execute("SELECT * FROM documents ORDER BY created_at DESC")
         return [dict(r) for r in await cur.fetchall()]
     finally:
         await db.close()
@@ -489,14 +517,21 @@ async def get_document(doc_id: str) -> dict[str, Any] | None:
         await db.close()
 
 
-async def list_datasets() -> list[dict[str, Any]]:
+async def list_datasets(session_id: str | None = None) -> list[dict[str, Any]]:
     db = await connect_db()
     try:
-        cur = await db.execute("SELECT * FROM datasets ORDER BY created_at DESC")
+        if session_id is not None:
+            cur = await db.execute(
+                "SELECT * FROM datasets WHERE session_id = ? ORDER BY created_at DESC",
+                (session_id,),
+            )
+        else:
+            cur = await db.execute("SELECT * FROM datasets ORDER BY created_at DESC")
         rows = await cur.fetchall()
         return [
             {
                 "id": r["id"],
+                "session_id": r["session_id"],
                 "name": r["name"],
                 "filename": r["filename"],
                 "db_path": r["db_path"],
@@ -519,6 +554,7 @@ async def get_dataset(dataset_id: str) -> dict[str, Any] | None:
             return None
         return {
             "id": r["id"],
+            "session_id": r["session_id"],
             "name": r["name"],
             "filename": r["filename"],
             "db_path": r["db_path"],
@@ -601,19 +637,35 @@ async def save_eval_run(
     }
 
 
-async def list_eval_runs(limit: int = 50) -> list[dict[str, Any]]:
+async def list_eval_runs(
+    limit: int = 50, session_id: str | None = None
+) -> list[dict[str, Any]]:
     db = await connect_db()
     try:
-        cur = await db.execute(
-            """
-            SELECT er.*, i.question
-            FROM eval_runs er
-            JOIN investigations i ON i.id = er.investigation_id
-            ORDER BY er.created_at DESC
-            LIMIT ?
-            """,
-            (limit,),
-        )
+        if session_id is not None:
+            cur = await db.execute(
+                """
+                SELECT er.*, i.question
+                FROM eval_runs er
+                JOIN investigations i ON i.id = er.investigation_id
+                WHERE (i.session_id = ? OR i.session_id = 'demo')
+                ORDER BY er.created_at DESC
+                LIMIT ?
+                """,
+                (session_id, limit),
+            )
+        else:
+            cur = await db.execute(
+                """
+                SELECT er.*, i.question
+                FROM eval_runs er
+                JOIN investigations i ON i.id = er.investigation_id
+                WHERE (i.session_id IS NULL OR i.session_id = 'demo')
+                ORDER BY er.created_at DESC
+                LIMIT ?
+                """,
+                (limit,),
+            )
         rows = await cur.fetchall()
         results = []
         for r in rows:

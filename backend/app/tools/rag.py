@@ -55,7 +55,9 @@ def _get_chroma_collection():
     return client.get_or_create_collection(name=_CHROMA_COLLECTION)
 
 
-async def ingest_document(filename: str, content: bytes) -> dict[str, Any]:
+async def ingest_document(
+    filename: str, content: bytes, session_id: str | None = None
+) -> dict[str, Any]:
     """Save, chunk, and index an uploaded document into FTS5 (always) and ChromaDB (when embeddings ready)."""
     settings = get_settings()
     safe_name = sanitize_filename(filename)
@@ -108,11 +110,11 @@ async def ingest_document(filename: str, content: bytes) -> dict[str, Any]:
         await db.execute(
             """
             INSERT INTO documents
-                (id, filename, file_type, size_bytes, chunk_count, sha256,
+                (id, session_id, filename, file_type, size_bytes, chunk_count, sha256,
                  storage_path, index_backend, created_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
-            (doc_id, safe_name, ext.lstrip("."), len(content), len(chunks), sha, str(storage_path), index_backend, now),
+            (doc_id, session_id, safe_name, ext.lstrip("."), len(content), len(chunks), sha, str(storage_path), index_backend, now),
         )
         for idx, chunk in enumerate(chunks):
             cur = await db.execute(

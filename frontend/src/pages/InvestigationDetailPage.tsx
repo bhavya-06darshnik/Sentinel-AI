@@ -164,6 +164,16 @@ export const InvestigationDetailPage: React.FC<InvestigationDetailPageProps> = (
         </div>
       </div>
 
+      {detail.config?.demo ? (
+        <div className="rounded-lg border border-indigo-500/30 bg-indigo-500/10 px-4 py-2.5 text-xs text-indigo-200">
+          <strong>Example Report (Read-Only Demo):</strong> Explore clickable citations, Evidence Drawer, and DeepEval metrics with zero API calls. Start a <strong>Private Session</strong> to run your own topic with BYOK!
+        </div>
+      ) : (
+        <div className="rounded-lg border border-amber-500/30 bg-amber-500/10 px-4 py-2.5 text-xs text-amber-200">
+          <strong>Reminder — 6-Hour Auto-Wipe:</strong> This private session&apos;s data (investigations, uploads, and keys) is permanently cleared after 6 hours of inactivity or when you click <strong>Logout &amp; Wipe Data</strong>. Please download <strong>MD / JSON / HTML</strong> before leaving!
+        </div>
+      )}
+
       {error && (
         <div className="rounded-lg border border-rose-500/30 bg-rose-500/10 px-4 py-2.5 text-xs text-rose-300">
           {error}

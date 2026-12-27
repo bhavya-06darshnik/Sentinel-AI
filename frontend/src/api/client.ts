@@ -56,11 +56,59 @@ function byokHeaders(): Record<string, string> {
   return headers;
 }
 
+export interface SessionInfo {
+  session_id: string;
+  display_name: string;
+  token: string;
+  ttl_hours: number;
+  expires_at: string;
+}
+
+const SESSION_STORAGE_KEY = "sentinel_private_session";
+
+export function getStoredSession(): SessionInfo | null {
+  try {
+    const raw = sessionStorage.getItem(SESSION_STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw) as SessionInfo;
+    if (!parsed?.token) return null;
+    if (parsed.expires_at && new Date(parsed.expires_at).getTime() <= Date.now()) {
+      sessionStorage.removeItem(SESSION_STORAGE_KEY);
+      return null;
+    }
+    return parsed;
+  } catch {
+    return null;
+  }
+}
+
+export function setStoredSession(session: SessionInfo): void {
+  sessionStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(session));
+}
+
+export function clearStoredSession(): void {
+  sessionStorage.removeItem(SESSION_STORAGE_KEY);
+  sessionStorage.removeItem(BYOK_STORAGE_KEY);
+}
+
+export function withSessionQuery(url: string): string {
+  const s = getStoredSession();
+  if (!s?.token) return url;
+  const sep = url.includes("?") ? "&" : "?";
+  return `${url}${sep}session_token=${encodeURIComponent(s.token)}`;
+}
+
+function sessionHeaders(): Record<string, string> {
+  const s = getStoredSession();
+  return s?.token ? { "X-Session-Token": s.token } : {};
+}
+
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
   const res = await fetch(apiUrl(url), {
     ...options,
     headers: {
       ...(options?.body instanceof FormData ? {} : { "Content-Type": "application/json" }),
+      ...sessionHeaders(),
       ...byokHeaders(),
       ...(options?.headers ?? {}),
     },
@@ -80,6 +128,14 @@ async function request<T>(url: string, options?: RequestInit): Promise<T> {
 
 export const api = {
   health: () => request<HealthResponse>("/api/health"),
+  startSession: (displayName: string, passphrase = "") =>
+    request<SessionInfo>("/api/session", {
+      method: "POST",
+      body: JSON.stringify({ display_name: displayName, passphrase }),
+    }),
+  checkSession: () => request<Omit<SessionInfo, "token">>("/api/session/me"),
+  wipeSession: () =>
+    request<{ wiped: boolean }>("/api/session/wipe", { method: "POST" }),
   getSettings: () => request<RuntimeSettings>("/api/settings/runtime"),
   updateSettings: (patch: Partial<RuntimeSettings>) =>
     request<RuntimeSettings>("/api/settings/runtime", {
@@ -160,7 +216,9 @@ export function subscribeInvestigationStream(
     onDone: (status: string) => void;
   }
 ): () => void {
-  const es = new EventSource(apiUrl(`/api/investigations/${invId}/stream?after_seq=${afterSeq}`));
+  const es = new EventSource(
+    apiUrl(withSessionQuery(`/api/investigations/${invId}/stream?after_seq=${afterSeq}`))
+  );
   es.addEventListener("trace", (e) => {
     try {
       handlers.onTrace(JSON.parse((e as MessageEvent).data) as TraceEvent);
