@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+  }
+  code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Report prose styling */
+.report-prose h1 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 1.25rem 0 0.75rem;
+  color: #f8fafc;
+}
+.report-prose h2 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 1.75rem 0 0.75rem;
+  padding-bottom: 0.4rem;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.2);
+  color: #e2e8f0;
+}
+.report-prose h3 {
+  font-size: 1.02rem;
+  font-weight: 600;
+  margin: 1.25rem 0 0.5rem;
+  color: #cbd5e1;
+}
+.report-prose p {
+  margin: 0.65rem 0;
+  line-height: 1.7;
+  color: #cbd5e1;
+}
+.report-prose ul, .report-prose ol {
+  margin: 0.65rem 0 0.65rem 1.35rem;
+  list-style: disc;
+  color: #cbd5e1;
+}
+.report-prose li {
+  margin: 0.35rem 0;
+  line-height: 1.65;
+}
+.report-prose table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1rem 0;
+  font-size: 0.85rem;
+}
+.report-prose th {
+  text-align: left;
+  background: rgba(30, 41, 59, 0.85);
+  color: #e2e8f0;
+  padding: 0.55rem 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.22);
+}
+.report-prose td {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  color: #cbd5e1;
+  vertical-align: top;
+}
+.report-prose a {
+  color: #60a5fa;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.report-prose code {
+  background: rgba(30, 41, 59, 0.9);
+  padding: 0.12rem 0.35rem;
+  border-radius: 0.25rem;
+  font-size: 0.84em;
+  color: #93c5fd;
+}
+.report-prose hr {
+  border-color: rgba(148, 163, 184, 0.2);
+  margin: 1.5rem 0;
+}

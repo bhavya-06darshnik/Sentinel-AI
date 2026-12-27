@@ -307,9 +307,40 @@ erDiagram
 |---|---|---|
 | **Day 1** | Architecture docs (HLD/LLD/Workflow), config, SQLite schema, hybrid LLM factory & health probe | Done |
 | **Day 2** | Repository layer, SSRF guard, Web/Academic/RAG/SQL adapters + unit tests + bug fixes | Done |
-| **Day 3** | LangGraph state machine, nodes, HITL `interrupt()`, citation auditor + smoke tests | Planned |
-| **Day 4** | Local DeepEval judge/metrics/tracing, FastAPI REST/SSE API, report exporters | Planned |
-| **Day 5** | React + Vite + TypeScript dashboard, latency optimizations, benchmark results | Planned |
+| **Day 3** | LangGraph state machine, nodes, HITL `interrupt()`, Unicode-safe citation auditor + smoke tests | Done |
+| **Day 4** | Local DeepEval JSON-mode judge/metrics/tracing, FastAPI REST/SSE API, BYOK support, pre-seeded demo report, exporters | Done |
+| **Day 5** | React + Vite + TypeScript dashboard, BYOK UI, Dockerfile, Vercel config & A/B benchmark results | Done |
+
+---
+
+## Real A/B Benchmark (Solar PV vs. Offshore Wind)
+
+Same complex multi-hop question run across local Ollama vs. Groq Cloud API:
+
+| Dimension | Ollama (`llama3.2:3b`) | Groq (`openai/gpt-oss-120b` + `20b` judge) |
+|---|---|---|
+| Pipeline Time | `3m 44s` | **`3m 11s`** (`intake_planner`: `2.9s`) |
+| DeepEval Time (6 metrics) | `7m 50s` | **`4m 59s`** |
+| Evidence Collected | `42` (incl. `/go/v1/` stubs) | **`38`** (clean `http(s)` URLs) |
+| True Inline Prose Citations | `0` | **`17`** (`0` broken) |
+| **`Faithfulness`** | `38%` (FAIL — inverted math) | **`100%` (PASS)** |
+| **`AnswerRelevancy`** | `100%` | `83%` (PASS) |
+
+*(A pre-seeded copy of this verified report loads automatically on first launch so visitors can explore the Evidence Drawer, Citation Audit, and DeepEval scorecard with **zero API calls**.)*
+
+---
+
+## Free Deployment Guide (Approach 3: Demo Seed + BYOK)
+
+1. **Backend — Hugging Face Spaces (Docker, free tier)** or **Render Free**
+   - Build context: `backend/` (`backend/Dockerfile` listens on port `7860`).
+   - Optional env vars: `LLM_PROVIDER=openai_compatible`, `OPENAI_BASE_URL=https://api.groq.com/openai/v1`, `OPENAI_API_KEY`, `CORS_ORIGINS=https://<your-vercel-app>.vercel.app`.
+2. **Frontend — Vercel (free tier)**
+   - Root directory: `frontend/` (uses `frontend/vercel.json`).
+   - Set env var: `VITE_API_URL=https://<your-backend-url>`.
+3. **Visitors can:**
+   - Immediately browse the pre-seeded traceable investigation report (**0 API calls**), **and**
+   - Paste their own free Groq / OpenRouter API key in **Bring Your Own Free API Key** (stored only in `sessionStorage`, forwarded via HTTPS headers — never stored on the server).
 
 ---
 
